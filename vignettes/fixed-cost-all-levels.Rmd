@@ -1,0 +1,169 @@
+---
+title: "Per-level fixed costs"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Per-level fixed costs}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 6,
+                      fig.height = 4)
+```
+
+```{r setup}
+library(multiDetectR)
+```
+
+Many surveys carry a one-time setup cost at *every* level, not just the
+outermost.
+A field crew costs a flat amount to mobilize plus a per-site amount; each site
+may carry a setup cost plus a per-sample amount; each sample may carry an
+extraction or library-prep cost plus a per-replicate amount.
+This vignette shows how to allocate a budget under that **per-level fixed-cost**
+model with `allocate_fixed_cost()`, how it differs from a fixed cost at the
+outermost level only, and why inner fixed costs reshape the design.
+
+The companion vignette *"A fixed mobilization cost at the outermost level"*
+covers the simpler case, where a one-time charge sits only at the outermost
+level and the exact closed-form rule still applies.
+Here, inner fixed costs break that clean separation, so the inner design is
+chosen by a short numerical optimization instead.
+
+## The cost model
+
+Within one parent unit, taking `n_i` units at level `i` costs
+`fixed_i + cost_i * n_i`, and that charge is incurred once per parent, so it
+compounds outward like every other cost:
+
+$$
+C = \sum_i \left( \text{fixed}_i + \text{cost}_i \, n_i \right)
+    \prod_{j < i} n_j .
+$$
+
+The helper `total_cost_fixed()` evaluates this, generalizing the purely
+multiplicative cost of `total_cost()`.
+
+```{r cost-model}
+cost  <- c(site = 100, sample = 40, replicate = 4)   # per-unit costs
+fixed <- c(site = 500, sample = 50, replicate = 5)    # one-time setups
+n     <- c(site = 10,  sample = 3,  replicate = 2)
+
+total_cost_fixed(cost, fixed, n)
+```
+
+The per-site setup is paid once for each of the 10 sites, the per-sample setup
+once for each of the `10 * 3 = 30` samples, and the mobilization once overall.
+
+## Allocating the budget
+
+Supply a `fixed` **vector**, one value per level, alongside the per-unit `cost`
+vector.
+The detection goal is used throughout; the count goal is not available once an
+inner level carries a fixed cost.
+
+```{r allocate}
+theta  <- c(site = 0.3, sample = 0.5, replicate = 0.6)
+budget <- 5000
+
+design <- allocate_fixed_cost(
+  theta  = theta,
+  cost   = cost,
+  fixed  = fixed,
+  goal   = "detection",
+  budget = budget
+)
+design
+summary(design)
+```
+
+As with every design object, `fixed_total` reports the one-time cost the chosen
+design actually incurs (fixed costs summed over all the units it buys), and the
+total cost splits into a fixed part and a per-unit sampling part.
+
+```{r breakdown}
+c(fixed_total  = round(design$fixed_total, 1),
+  sampling     = round(design$C - design$fixed_total, 1),
+  total_cost   = round(design$C, 1))
+```
+
+## Inner fixed costs reshape the design
+
+A fixed cost at an inner level is paid once per parent unit regardless of how
+many units that parent holds.
+That changes the optimal shape, not just the budget.
+The clearest way to see it is to raise the per-sample setup and watch the design
+respond.
+
+```{r reshape}
+cheap <- allocate_fixed_cost(
+  theta, cost, fixed = c(500, 0, 0),
+  goal = "detection", budget = 20000, integer = FALSE
+)
+pricey <- allocate_fixed_cost(
+  theta, cost, fixed = c(500, 2000, 0),
+  goal = "detection", budget = 20000, integer = FALSE
+)
+
+rbind(
+  cheap_sample_setup  = round(cheap$n, 2),
+  costly_sample_setup = round(pricey$n, 2)
+)
+```
+
+A costly per-sample setup pushes the design toward **more samples per site** and
+**fewer sites**.
+This is the economically correct response: because the setup is paid once per
+site no matter how many samples it holds, the way to get value from an expensive
+setup is to spread it over more samples.
+The innermost replicate count, which carries no fixed cost here, barely moves.
+
+This is why the problem no longer separates level by level the way `allocate()`
+does, and why `allocate_fixed_cost()` solves the inner design numerically when
+inner fixed costs are present.
+
+## Consistency with the outermost-only case
+
+When only the outermost level has a fixed cost, the per-level model must give the
+same answer as the exact closed form.
+It does: a `fixed` vector with zeros at the inner levels reproduces the
+outermost-only result.
+
+```{r consistency}
+vec <- allocate_fixed_cost(theta, cost, fixed = c(500, 0, 0),
+                           goal = "detection", budget = 5000)
+scalar <- allocate_fixed_cost(theta, cost, fixed = 500,
+                              goal = "detection", budget = 5000)
+
+rbind(vector_form = vec$n, scalar_form = scalar$n)
+```
+
+So you can start on the outermost-only tab or call and move to per-level fixed
+costs only when you need them, knowing the two agree where they overlap.
+
+## Reaching a required detection probability
+
+The per-level model also supports the minimize-cost problem.
+Give a required detection probability instead of a budget.
+
+```{r target}
+by_target <- allocate_fixed_cost(
+  theta, cost, fixed = fixed,
+  goal = "detection", P_target = 0.95
+)
+c(detection      = round(by_target$P1, 4),
+  total_cost     = round(by_target$C, 1),
+  of_which_fixed = round(by_target$fixed_total, 1))
+```
+
+## Recap
+
+When every level carries a one-time setup in addition to a per-unit cost, pass a
+`fixed` vector to `allocate_fixed_cost()`.
+Inner fixed costs reshape the optimal design, pulling effort toward whichever
+units let an expensive setup be amortized, so the inner allocation is solved
+numerically rather than in closed form.
+The model reduces to the exact outermost-only solution when the inner fixed costs
+are zero, and `total_cost_fixed()` and `unit_cost_full_fixed()` expose the cost
+accounting directly.
