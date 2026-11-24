@@ -40,3 +40,5 @@ data-raw/analysis/scratch/
 # and crew/worker logs). Regenerable; not source.
 *.log
 data-raw/analysis/**/*.log
+/doc/
+/Meta/

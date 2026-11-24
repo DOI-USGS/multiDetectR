@@ -1,0 +1,152 @@
+---
+title: "A fixed mobilization cost at the outermost level"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{A fixed mobilization cost at the outermost level}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 6,
+                      fig.height = 4)
+```
+
+```{r setup}
+library(multiDetectR)
+```
+
+Real surveys rarely price every unit the same way.
+A field crew usually costs a flat amount to mobilize, travel to the study area,
+and set up, and then a smaller amount for each site it visits once it is there.
+This vignette shows how to allocate a budget when the **outermost** level
+carries a one-time fixed cost on top of its per-unit cost, using
+`allocate_fixed_cost()`.
+
+The key point is that a one-time cost at the outermost level does not change the
+optimal shape of the design at all: it only lowers the budget left for sampling.
+Because of that, the problem stays on the **exact closed-form solution** of
+`allocate()`, with the fixed cost simply netted off the budget.
+The companion vignette *"Per-level fixed costs"* handles the harder case where
+inner levels also carry fixed costs.
+
+## The cost model
+
+Consider a three-level eDNA survey with sites, water samples, and molecular
+replicates.
+Each level has a per-unit cost, and the outermost level also has a one-time
+fixed charge, the crew mobilization.
+
+```{r inputs}
+theta <- c(site = 0.3, sample = 0.5, replicate = 0.6)
+cost  <- c(site = 100, sample = 40,  replicate = 4)  # per-unit (marginal) costs
+fixed <- 500                                          # one-time mobilization
+budget <- 5000
+```
+
+Here `cost["site"]` is the cost of one *additional* site once the crew is in the
+field, and `fixed` is paid once, regardless of how many sites are visited.
+The total cost of a design with `n_1` sites is therefore
+`fixed + n_1 * C_1`, where `C_1` is the full cost of one site and everything
+sampled within it.
+
+## Allocating the budget
+
+Pass the per-level detectabilities and per-unit costs as usual, and the one-time
+charge through `fixed`.
+A single number in `fixed` is treated as an outermost-level cost.
+
+```{r allocate}
+design <- allocate_fixed_cost(
+  theta  = theta,
+  cost   = cost,
+  fixed  = fixed,
+  goal   = "detection",
+  budget = budget
+)
+design
+```
+
+The returned object is an ordinary `multidetect_design`, so `summary()` and
+`plot()` work exactly as they do for `allocate()`.
+
+```{r summary}
+summary(design)
+```
+
+It also carries two extra pieces of information about the fixed cost: the total
+one-time charge the design incurs, and the budget left for sampling after it is
+paid.
+
+```{r breakdown}
+c(fixed_total      = design$fixed_total,
+  budget_effective = design$budget_effective,
+  total_cost       = design$C)
+```
+
+## Why the inner design does not change
+
+The whole point of the outermost-only case is that the mobilization cost moves
+money, not shape.
+We can see this directly: the design is identical to what `allocate()` returns
+on a budget reduced by the fixed cost.
+
+```{r equivalence}
+plain <- allocate(theta, cost, goal = "detection", budget = budget - fixed)
+
+rbind(
+  fixed_cost = design$n,
+  plain_reduced_budget = plain$n
+)
+```
+
+The two rows match.
+The crew's mobilization cost buys fewer sites than a cost-free mobilization
+would, but the number of samples per site and replicates per sample, the inner
+design, is untouched.
+
+```{r compare-no-fixed}
+no_fixed <- allocate_fixed_cost(theta, cost, fixed = 0,
+                                goal = "detection", budget = budget)
+
+rbind(
+  with_mobilization = design$n,
+  without           = no_fixed$n
+)
+```
+
+With `fixed = 0` the result is exactly `allocate()`, and more of the budget goes
+to sites.
+Adding the mobilization cost trims the number of sites while leaving the inner
+replication in place, which is the economically sensible response to a one-time
+charge.
+
+## Reaching a required detection probability
+
+The fixed cost also works with the other design problem, minimizing cost to
+reach a required detection probability.
+The inner design and the number of sites are those of `allocate()`; the fixed
+charge is added to the reported total, because it does not change how much
+detection a design delivers.
+
+```{r target}
+by_target <- allocate_fixed_cost(
+  theta, cost, fixed = fixed,
+  goal = "detection", P_target = 0.95
+)
+c(detection = round(by_target$P1, 4),
+  total_cost = round(by_target$C, 1),
+  of_which_fixed = by_target$fixed_total)
+```
+
+## Recap
+
+A one-time fixed cost at the outermost level, such as a field crew's
+mobilization, reduces the budget available for sampling but leaves the optimal
+inner design unchanged, so `allocate_fixed_cost()` solves it with the same exact
+closed form as `allocate()`.
+Supply the per-unit costs through `cost` and the one-time charge through a single
+`fixed` value, and read the fixed-versus-sampling split from `fixed_total` and
+`budget_effective`.
+When inner levels also carry fixed costs, see the *"Per-level fixed costs"*
+vignette.

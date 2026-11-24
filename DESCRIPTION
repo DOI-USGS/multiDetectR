@@ -25,6 +25,7 @@ Roxygen: list(markdown = TRUE)
 Depends:
     R (>= 4.1)
 Imports:
+    grDevices,
     graphics,
     stats
 Suggests:

@@ -1,0 +1,105 @@
+---
+title: "Carrying uncertainty in detection chances into a design"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Carrying uncertainty in detection chances into a design}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7,
+                      fig.height = 4)
+```
+```{r setup}
+library(multiDetectR)
+```
+The allocation functions need a detection chance ($\theta$) for each level.
+In practice, these chances come from a pilot study or the literature, so they are uncertain.
+This vignette shows two ways to carry that uncertainty into a design.
+Option A solves the design for three scenarios: the mean, the lower bound, and the upper bound.
+Option B simulates many plausible detection chances and solves a design for each one.
+Option A is quick and is built into the Shiny app.
+Option B is slower and gives a fuller answer.
+
+## Step 1: estimate the detection chances
+
+`estimate_theta()` turns counts of successes and trials into a Beta posterior for each level.
+Here is the three-level lake example from the Shiny app.
+At level 1, three of ten sites were positive.
+At level 2, six of 15 bottles were positive.
+At level 3, three of six replicates from one bottle were positive.
+```{r estimate}
+est <- estimate_theta(successes = c(3, 6, 3), trials = c(10, 15, 6))
+est
+```
+These counts use a Beta(1, 1) prior and leave out imperfect detection.
+Occupancy models are the formal way to handle that, and this vignette starts after that step.
+
+## Option A: three scenarios
+
+`allocate_scenarios()` solves the allocation problem with the mean, the lower bound, and the upper bound of each detection chance.
+Each scenario gets its own optimal design.
+```{r scenarios}
+cost <- c(site = 200, bottle = 20, replicate = 2)
+sc <- allocate_scenarios(est, cost = cost, budget = 5000)
+sc
+```
+The last column, `P1_mean_design`, answers a different question.
+It gives the detection probability you would get if you built the survey from the mean design, but the true detection chances were those of the scenario in that row.
+Thus, a large gap between `P1` and `P1_mean_design` means the mean design is sensitive to the detection chances.
+
+### The limit of Option A
+
+Option A is a sensitivity check.
+It is not an interval on the result.
+The lower scenario sets every level to its lower bound at the same time.
+Each bound marks the edge of one level's 95% interval, but all levels being low together is much less likely than one level being low.
+Thus, the lower and upper scenarios are more extreme than a 95% interval on the detection probability.
+Option A also ignores how the levels combine, and it gives only three points, so it cannot show how often a design falls short.
+For a fuller account of the uncertainty, use Option B, `allocate_uncertain()`.
+
+## Option B: simulation
+
+`allocate_uncertain()` draws detection chances from the Beta posteriors and solves a design for every draw.
+The draws treat the levels as independent, as `estimate_theta()` does.
+Set `seed` to make the draws repeatable.
+```{r uncertain}
+u <- allocate_uncertain(est, cost = cost, budget = 5000,
+                        n_draws = 500, seed = 2026)
+u
+```
+The summary gives the mean and the 95% interval of each quantity.
+For example, the rows `n1`, `n2`, and `n3` show how much the best count at each level changes across draws.
+The row `P1_own` gives the detection probability each draw's own best design reaches.
+The row `P1_mean_design` gives the detection probability of the mean design under each draw.
+```{r plot-uncertain}
+plot(u)
+```
+The left panel compares the two detection probabilities.
+The gap between them is the detection lost by designing for the mean when the true chances differ.
+The right panel shows how much the best count at each level moves.
+In this example, the two detection probabilities have nearly the same average, so designing for the mean loses little.
+The larger uncertainty is in the detection probability itself, which has a 95% interval from about 0.73 to 1.
+
+### Choosing between the options
+
+| | Option A | Option B |
+|---|---|---|
+| Function | `allocate_scenarios()` | `allocate_uncertain()` |
+| Run time | Instant | A few seconds for 1,000 draws |
+| Output | Three designs | A distribution of designs |
+| Interval on the result | No | Yes |
+| Where to use it | Shiny app and R | R |
+
+### Notes on both options
+
+- A budget that buys no outermost unit in a scenario stops Option A with a message.
+  Option B drops those draws and reports how many it dropped in `n_failed`.
+- Both functions work with `P_target` instead of `budget`, and with the count goal.
+- Neither function accounts for uncertainty in the costs.
+
+## Using the results
+
+The Shiny app, in the "Estimate detection chances" tab, sends the detection chances to the other tabs.
+Choosing all three values there fills the single-species tab and shows Option A.
+For Option B, copy the counts into `estimate_theta()` and call `allocate_uncertain()` in R, as above.
