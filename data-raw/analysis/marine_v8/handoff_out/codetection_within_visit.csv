@@ -1,0 +1,7 @@
+"marker","sites","shared_visits","species_detected_at_both_sometime","same_visit_codetections","expected_if_independent","ratio_observed_to_expected"
+"12S","GP-CJ",6,25,78,79.5,0.981132075471698
+"12S","GP-JB",6,21,69,65.8333333333333,1.04810126582278
+"12S","CJ-JB",6,18,52,54,0.962962962962963
+"COI","GP-CJ",7,65,115,86.2857142857143,1.33278145695364
+"COI","GP-JB",6,34,53,42.1666666666667,1.25691699604743
+"COI","CJ-JB",6,25,36,25.6666666666667,1.4025974025974

@@ -1,0 +1,3 @@
+"marker","a","species_observed","species_est_total","kappa_capsule","ll","ll_no_run_multipliers","dll_run_multipliers","n_run_params","BIC_supports"
+"12S",0.0833,61,71.7423384117062,0.25,-10619.8454492606,-11119.8318942043,499.986444943697,10,TRUE
+"COI",0.0833,322,725.811748941097,0.25,-17924.180711266,-18471.9007624315,547.720051165499,10,TRUE
