@@ -1354,10 +1354,13 @@ server <- function(input, output, session) {
       if (setup) {
         cols[[3]] <- column(wd, numericInput(
           paste0("fixed_", i),
-          HTML(jx(sprintf("One-time setup cost (fixed<sub>%d</sub>)", i),
+          HTML(jx(sprintf("Setup cost (fixed<sub>%d</sub>)", i),
                   sprintf("fixed<sub>%d</sub>", i))),
           value = defaults_fixed[i], min = 0, step = 10))
       }
+      ## Bottom-align the boxes, so a label that wraps to more lines does not
+      ## push its box below the others.
+      cols$style <- "display:flex; flex-wrap:wrap; align-items:flex-end;"
       tagList(
         tags$p(tags$b(level_label(i, d)),
                style = "margin-bottom:2px; margin-top:8px;"),
@@ -1743,8 +1746,13 @@ server <- function(input, output, session) {
     des <- design()
     s <- snap()
     d <- s$d
-    alt_n <- vapply(seq_len(d),
-                    function(i) input[[paste0("alt_n_", i)]], numeric(1))
+    ## The count boxes are drawn by renderUI, so right after the box is ticked
+    ## or the depth changes some do not exist yet (NULL). Read them with an NA
+    ## fallback and wait until every one exists.
+    alt_n <- vapply(seq_len(d), function(i) {
+      v <- input[[paste0("alt_n_", i)]]
+      if (is.null(v) || length(v) != 1L) NA_real_ else as.numeric(v)
+    }, numeric(1))
     req(!any(is.na(alt_n)))
     validate(need(all(alt_n >= 0), "Counts must be zero or positive."))
     ## Detection and cost of the user's design, via the same package internals,
