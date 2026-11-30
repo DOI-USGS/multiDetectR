@@ -1,0 +1,567 @@
+"taxon","marker","intertidal","habitat_class","n_libraries","n_locations"
+"Albula gilberti","12S",FALSE,"not",1,1
+"Alloclinus holderi","12S",TRUE,"rocky intertidal",42,3
+"Alosa sapidissima","12S",FALSE,"not",1,1
+"Ammodytes hexapterus","12S",FALSE,"not",4,2
+"Amphistichus argenteus","12S",FALSE,"not",59,5
+"Anarrhichthys ocellatus","12S",TRUE,"partly",10,3
+"Anchoa compressa","12S",FALSE,"not",1,1
+"Anisotremus davidsonii","12S",TRUE,"partly",176,14
+"Anoplarchus purpurescens","12S",TRUE,"rocky intertidal",42,6
+"Anoplopoma fimbria","12S",FALSE,"not",1,1
+"Apodichthys flavidus","12S",TRUE,"rocky intertidal",114,4
+"Apodichthys fucorum","12S",TRUE,"rocky intertidal",3,1
+"Argentina sialis","12S",FALSE,"not",1,1
+"Artedius corallinus","12S",TRUE,"partly",6,2
+"Artedius harringtoni","12S",TRUE,"partly",22,3
+"Artedius lateralis","12S",TRUE,"rocky intertidal",145,11
+"Artedius notospilotus","12S",TRUE,"rocky intertidal",16,3
+"Atherinops affinis","12S",TRUE,"partly",688,21
+"Atherinopsis californiensis","12S",FALSE,"not",670,21
+"Atractoscion nobilis","12S",FALSE,"not",137,16
+"Aulorhynchus flavidus","12S",FALSE,"not",83,9
+"Balistes polylepis","12S",FALSE,"not",1,1
+"Bathygobius ramosus","12S",FALSE,"not",20,1
+"Brachyistius frenatus","12S",FALSE,"not",169,14
+"Brosmophycis marginata","12S",FALSE,"not",1,1
+"Calamus brachysomus","12S",FALSE,"not",16,3
+"Cataetyx rubrirostris","12S",FALSE,"not",4,1
+"Caulolatilus princeps","12S",FALSE,"not",62,10
+"Cebidichthys violaceus","12S",TRUE,"rocky intertidal",314,9
+"Cephaloscyllium ventriosum","12S",FALSE,"not",7,1
+"Chaenopsis alepidota","12S",TRUE,"partly",5,1
+"Cheilotrema saturnum","12S",FALSE,"not",83,12
+"Chilara taylori","12S",FALSE,"not",137,13
+"Chirolophis nugator","12S",TRUE,"rocky intertidal",1,1
+"Chitonotus pugetensis","12S",FALSE,"not",1,1
+"Chloroscombrus orqueta","12S",FALSE,"not",1,1
+"Chromis punctipinnis","12S",FALSE,"not",67,9
+"Citharichthys fragilis","12S",FALSE,"not",1,1
+"Citharichthys sordidus","12S",FALSE,"not",180,13
+"Citharichthys stigmaeus","12S",FALSE,"not",358,17
+"Citharichthys xanthostigma","12S",FALSE,"not",6,1
+"Clevelandia ios","12S",FALSE,"not",4,2
+"Clinocottus analis","12S",TRUE,"rocky intertidal",705,22
+"Clinocottus globiceps","12S",TRUE,"rocky intertidal",80,8
+"Clinocottus recalvus","12S",TRUE,"rocky intertidal",698,14
+"Cololabis saira","12S",FALSE,"not",14,2
+"Cosmocampus arctus","12S",TRUE,"partly",2,2
+"Cryptacanthodes giganteus","12S",FALSE,"not",2,2
+"Cymatogaster aggregata","12S",FALSE,"not",129,11
+"Cynoscion parvipinnis","12S",FALSE,"not",11,2
+"Diaphus theta","12S",FALSE,"not",1,1
+"Diogenichthys laternatus","12S",FALSE,"not",9,1
+"Embiotoca jacksoni","12S",FALSE,"not",684,21
+"Embiotoca lateralis","12S",FALSE,"not",343,11
+"Engraulis mordax","12S",FALSE,"not",857,22
+"Enophrys bison","12S",TRUE,"partly",1,1
+"Eopsetta jordani","12S",FALSE,"not",3,1
+"Ernogrammus walkeri","12S",TRUE,"rocky intertidal",7,3
+"Etropus crossotus","12S",FALSE,"not",4,1
+"Etrumeus acuminatus","12S",FALSE,,14,2
+"Eucinostomus dowii","12S",FALSE,"not",17,2
+"Fowlerichthys avalonis","12S",FALSE,"not",1,1
+"Fundulus parvipinnis","12S",TRUE,"partly",16,4
+"Gambusia affinis","12S",FALSE,"not",1,1
+"Gasterosteus aculeatus","12S",FALSE,"not",10,5
+"Genyonemus lineatus","12S",FALSE,"not",214,12
+"Gibbonsia elegans","12S",TRUE,"rocky intertidal",92,5
+"Gibbonsia montereyensis","12S",TRUE,"rocky intertidal",770,18
+"Girella nigricans","12S",TRUE,"rocky intertidal",566,21
+"Gobiesox maeandricus","12S",TRUE,"rocky intertidal",63,5
+"Gobiesox rhessodon","12S",TRUE,"rocky intertidal",192,18
+"Gymnothorax mordax","12S",TRUE,"partly",179,14
+"Haemulon californiensis","12S",FALSE,"not",52,6
+"Haemulon flaviguttatum","12S",FALSE,"not",1,1
+"Haemulon sexfasciatum","12S",FALSE,"not",1,1
+"Halichoeres notospilus","12S",TRUE,"partly",18,1
+"Halichoeres semicinctus","12S",TRUE,"partly",51,3
+"Hemilepidotus hemilepidotus","12S",TRUE,"partly",2,1
+"Heterodontus francisci","12S",FALSE,"not",4,2
+"Heterostichus rostratus","12S",TRUE,"partly",322,19
+"Hippoglossina stomata","12S",FALSE,"not",9,4
+"Hydrolagus colliei","12S",FALSE,"not",1,1
+"Hyperprosopon argenteum","12S",FALSE,"not",1,1
+"Hyporhamphus rosae","12S",FALSE,"not",20,1
+"Hypsoblennius gentilis","12S",TRUE,"rocky intertidal",44,7
+"Hypsoblennius gilberti","12S",TRUE,"rocky intertidal",337,18
+"Hypsoblennius jenkinsi","12S",TRUE,"rocky intertidal",273,18
+"Hypsopsetta guttulata","12S",FALSE,"not",37,4
+"Hypsurus caryi","12S",FALSE,"not",31,5
+"Hypsypops rubicundus","12S",FALSE,"not",200,16
+"Icelinus cavifrons","12S",FALSE,"not",3,2
+"Icelinus quadriseriatus","12S",FALSE,"not",2,1
+"Icichthys lockingtoni","12S",FALSE,"not",1,1
+"Jordania zonope","12S",TRUE,"partly",1,1
+"Kathetostoma averruncus","12S",FALSE,"not",2,2
+"Kyphosus azureus","12S",FALSE,"not",199,17
+"Labrisomus multiporosus","12S",TRUE,"rocky intertidal",53,4
+"Labrisomus xanti","12S",TRUE,"rocky intertidal",15,2
+"Leiocottus hirundo","12S",TRUE,"rocky intertidal",32,7
+"Lepidogobius lepidus","12S",FALSE,"not",6,2
+"Lepophidium prorates","12S",FALSE,"not",2,1
+"Leptocottus armatus","12S",FALSE,"not",20,4
+"Lethops connectens","12S",FALSE,"not",15,5
+"Leuresthes tenuis","12S",FALSE,"not",179,16
+"Leuroglossus stilbius","12S",FALSE,"not",39,3
+"Liparis adiastolus","12S",TRUE,"partly",5,1
+"Liparis florae","12S",TRUE,"partly",8,1
+"Liparis mucosus","12S",TRUE,"rocky intertidal",120,4
+"Lyopsetta exilis","12S",FALSE,"not",2,1
+"Medialuna californiensis","12S",FALSE,"not",182,15
+"Menticirrhus undulatus","12S",FALSE,"not",159,13
+"Merluccius productus","12S",FALSE,"not",26,3
+"Microgadus proximus","12S",FALSE,"not",1,1
+"Micrometrus aurora","12S",TRUE,"partly",295,10
+"Micrometrus minimus","12S",TRUE,"rocky intertidal",500,17
+"Microstomus pacificus","12S",FALSE,"not",2,1
+"Mola mola","12S",FALSE,"not",5,2
+"Morone saxatilis","12S",FALSE,"not",14,4
+"Mugil cephalus","12S",FALSE,"not",43,7
+"Muraena argus","12S",TRUE,"partly",6,1
+"Mustelus californicus","12S",FALSE,"not",1,1
+"Mycteroperca xenarcha","12S",FALSE,"not",2,1
+"Neoclinus blanchardi","12S",TRUE,"partly",22,6
+"Notorynchus cepedianus","12S",FALSE,"not",5,2
+"Oligocottus maculosus","12S",TRUE,"rocky intertidal",4,1
+"Oligocottus rubellio","12S",TRUE,"rocky intertidal",44,8
+"Oligocottus snyderi","12S",TRUE,"rocky intertidal",41,3
+"Oncorhynchus tshawytscha","12S",FALSE,"not",2,1
+"Ophidion scrippsae","12S",FALSE,"not",23,8
+"Ophiodon elongatus","12S",FALSE,"not",71,7
+"Orthonopias triacis","12S",TRUE,"rocky intertidal",25,6
+"Orthopristis reddingi","12S",FALSE,"not",13,2
+"Oxyjulis californica","12S",FALSE,"not",147,14
+"Oxylebius pictus","12S",TRUE,"partly",315,15
+"Paraclinus integripinnis","12S",TRUE,"rocky intertidal",200,13
+"Paralabrax clathratus","12S",FALSE,"not",282,16
+"Paralabrax maculatofasciatus","12S",FALSE,"not",22,4
+"Paralabrax nebulifer","12S",FALSE,"not",89,12
+"Paralichthys californicus","12S",FALSE,"not",255,20
+"Paranthias colonus","12S",FALSE,"not",1,1
+"Peprilus simillimus","12S",FALSE,"not",118,11
+"Phanerodon furcatus","12S",FALSE,"not",25,4
+"Platichthys stellatus","12S",FALSE,"not",3,1
+"Pleuronichthys coenosus","12S",FALSE,"not",69,8
+"Pleuronichthys ocellatus","12S",FALSE,"not",12,1
+"Pleuronichthys ritteri","12S",FALSE,"not",3,2
+"Pleuronichthys verticalis","12S",FALSE,"not",34,5
+"Pomacanthus zonipectus","12S",TRUE,"partly",3,2
+"Psettichthys melanostictus","12S",FALSE,"not",3,1
+"Pseudobatos productus","12S",FALSE,"not",1,1
+"Quietula y-cauda","12S",FALSE,"not",1,1
+"Rhacochilus toxotes","12S",FALSE,"not",205,14
+"Rhacochilus vacca","12S",FALSE,"not",383,17
+"Rhinogobiops nicholsii","12S",FALSE,"not",7,5
+"Rimicola eigenmanni","12S",TRUE,"partly",117,10
+"Rimicola muscarum","12S",TRUE,"partly",12,2
+"Roncador stearnsii","12S",FALSE,"not",58,8
+"Ruscarius creaseri","12S",TRUE,"rocky intertidal",130,11
+"Sarda chiliensis","12S",FALSE,"not",36,5
+"Sardinops sagax","12S",FALSE,"not",921,20
+"Scomber japonicus","12S",FALSE,"not",195,15
+"Scorpaena guttata","12S",TRUE,"partly",84,11
+"Scorpaena mystes","12S",TRUE,"partly",21,2
+"Scorpaenichthys marmoratus","12S",TRUE,"partly",832,20
+"Semicossyphus pulcher","12S",FALSE,"not",304,17
+"Seriola lalandi","12S",FALSE,"not",69,9
+"Seriphus politus","12S",FALSE,"not",165,15
+"Sphoeroides annulatus","12S",FALSE,"not",84,6
+"Sphyraena argentea","12S",FALSE,"not",94,13
+"Stegastes flavilatus","12S",FALSE,"not",16,1
+"Stenobrachius leucopsarus","12S",FALSE,"not",13,3
+"Stereolepis gigas","12S",FALSE,"not",20,7
+"Strongylura exilis","12S",FALSE,"not",13,2
+"Symbolophorus californiensis","12S",FALSE,"not",2,1
+"Symphurus atricaudus","12S",FALSE,"not",52,11
+"Syngnathus californiensis","12S",FALSE,"not",72,8
+"Syngnathus euchrous","12S",TRUE,"partly",1,1
+"Synodus lucioceps","12S",FALSE,"not",80,10
+"Trachinotus paitensis","12S",FALSE,"not",5,1
+"Trachipterus altivelis","12S",FALSE,"not",4,2
+"Trachurus symmetricus","12S",FALSE,"not",144,14
+"Triakis semifasciata","12S",FALSE,"not",2,2
+"Triphoturus mexicanus","12S",FALSE,"not",15,2
+"Typhlogobius californiensis","12S",TRUE,"rocky intertidal",205,17
+"Umbrina roncador","12S",FALSE,"not",82,12
+"Vinciguerria lucetia","12S",FALSE,"not",2,1
+"Xiphister atropurpureus","12S",TRUE,"rocky intertidal",56,4
+"Xystreurys liolepis","12S",FALSE,"not",13,9
+"Zaniolepis latipinnis","12S",FALSE,"not",1,1
+"Acanthodoris rhodoceras","COI",TRUE,"rocky intertidal",1,1
+"Acarnus erithacus","COI",TRUE,"rocky intertidal",26,3
+"Acinetospora nicholsoniae","COI",TRUE,"partly",1,1
+"Acrochaetium arcuatum","COI",TRUE,"rocky intertidal",4,1
+"Acrosorium ciliolatum","COI",TRUE,"partly",2,1
+"Aequorea victoria","COI",FALSE,"not",3,2
+"Aglaja ocelligera","COI",TRUE,"partly",1,1
+"Aglaophenia struthionides","COI",TRUE,"rocky intertidal",8,1
+"Ahnfeltiopsis linearis","COI",TRUE,"rocky intertidal",7,1
+"Aiolochroia thiona","COI",FALSE,"not",1,1
+"Amathia verticillata","COI",TRUE,"partly",9,5
+"Amphinema dinema","COI",FALSE,"not",26,3
+"Amphiodia digitata","COI",FALSE,"not",1,1
+"Amphiodia urtica","COI",TRUE,"partly",4,1
+"Amphipholis squamata","COI",TRUE,"rocky intertidal",1,1
+"Amphiroa beauvoisii","COI",TRUE,"rocky intertidal",6,2
+"Amphissa reticulata","COI",TRUE,"rocky intertidal",1,1
+"Amphistichus argenteus","COI",FALSE,"not",2,1
+"Amphiura arcystata","COI",FALSE,"not",3,1
+"Analipus japonicus","COI",TRUE,"rocky intertidal",260,3
+"Anteaeolidiella oliviae","COI",TRUE,"rocky intertidal",3,2
+"Antiopella barbarensis","COI",TRUE,"partly",1,1
+"Antipathes dendrochristos","COI",FALSE,"not",3,1
+"Apionsoma misakianum","COI",FALSE,"not",2,2
+"Aplysia californica","COI",TRUE,"rocky intertidal",7,3
+"Aplysia vaccaria","COI",TRUE,"partly",1,1
+"Apohyale anceps","COI",TRUE,"rocky intertidal",2,1
+"Arabella semimaculata","COI",TRUE,"partly",1,1
+"Astropecten armatus","COI",FALSE,"not",1,1
+"Atherinops affinis","COI",TRUE,"partly",58,7
+"Atherinopsis californiensis","COI",FALSE,"not",4,3
+"Balanus glandula","COI",TRUE,"rocky intertidal",21,2
+"Balanus nubilus","COI",TRUE,"partly",3,2
+"Balanus trigonus","COI",TRUE,"partly",4,2
+"Besa leptophylla","COI",TRUE,"partly",8,2
+"Boccardia proboscidea","COI",TRUE,"rocky intertidal",7,1
+"Bossiella chiloensis","COI",TRUE,"rocky intertidal",37,4
+"Bossiella frondescens","COI",TRUE,"rocky intertidal",43,3
+"Bossiella orbigniana","COI",TRUE,"rocky intertidal",54,3
+"Brachidontes adamsianus","COI",TRUE,"rocky intertidal",4,2
+"Bugula neritina","COI",TRUE,"partly",6,3
+"Californiconus californicus","COI",TRUE,"partly",1,1
+"Calliarthron cheilosporioides","COI",TRUE,"rocky intertidal",2,1
+"Calliarthron tuberculosum","COI",TRUE,"rocky intertidal",44,5
+"Callithamnion pikeanum","COI",TRUE,"rocky intertidal",1,1
+"Callophyllis edentata","COI",TRUE,"partly",3,2
+"Callophyllis linearis","COI",TRUE,"partly",12,3
+"Callophyllis obtusifolia","COI",TRUE,"partly",2,1
+"Callophyllis pinnata","COI",TRUE,"partly",3,1
+"Campanularia volubilis","COI",TRUE,"partly",6,1
+"Carcharodon carcharias","COI",FALSE,"not",1,1
+"Carinomella lactea","COI",TRUE,"rocky intertidal",4,1
+"Caulibugula ciliata","COI",FALSE,"not",1,1
+"Cebidichthys violaceus","COI",TRUE,"rocky intertidal",15,5
+"Celleporaria brunnea","COI",TRUE,"partly",1,1
+"Centroceras clavulatum","COI",TRUE,"rocky intertidal",17,4
+"Chaetopterus dewysee","COI",FALSE,"not",26,5
+"Chamberlainium decipiens","COI",TRUE,"partly",7,1
+"Chondracanthus canaliculatus","COI",TRUE,"rocky intertidal",509,14
+"Chondracanthus corymbiferus","COI",TRUE,"partly",47,2
+"Chondracanthus exasperatus","COI",TRUE,"rocky intertidal",123,9
+"Chondria nidifica","COI",TRUE,"rocky intertidal",4,1
+"Chthamalus dalli","COI",TRUE,"rocky intertidal",21,5
+"Chthamalus fissus","COI",TRUE,"rocky intertidal",122,15
+"Chthamalus southwardorum","COI",TRUE,"rocky intertidal",2,1
+"Citharichthys stigmaeus","COI",FALSE,"not",1,1
+"Cladonema radiatum","COI",TRUE,"partly",1,1
+"Clavularia crassa","COI",FALSE,"not",1,1
+"Clinocottus analis","COI",TRUE,"rocky intertidal",6,3
+"Cliona californiana","COI",TRUE,"partly",2,1
+"Clytia elsaeoswaldae","COI",TRUE,"rocky intertidal",9,1
+"Coilodesme californica","COI",TRUE,"partly",1,1
+"Colpomenia peregrina","COI",TRUE,"rocky intertidal",7,4
+"Colpomenia sinuosa","COI",TRUE,"rocky intertidal",19,2
+"Corallina confusa","COI",TRUE,"rocky intertidal",4,1
+"Corallina officinalis","COI",TRUE,"rocky intertidal",231,11
+"Corallina pinnatifolia","COI",TRUE,"rocky intertidal",5,1
+"Corallina polysticha","COI",TRUE,"rocky intertidal",27,3
+"Corallina vancouveriensis","COI",TRUE,"rocky intertidal",3,2
+"Corallophila eatoniana","COI",FALSE,"not",38,5
+"Corambe pacifica","COI",TRUE,"rocky intertidal",1,1
+"Corambe steinbergae","COI",TRUE,"partly",5,3
+"Corymorpha palma","COI",FALSE,"not",2,1
+"Corynactis californica","COI",TRUE,"partly",18,4
+"Coryne eximia","COI",TRUE,"rocky intertidal",17,1
+"Coryphella trilineata","COI",TRUE,"rocky intertidal",3,1
+"Crepidula perforans","COI",TRUE,"rocky intertidal",1,1
+"Crepipatella lingulata","COI",TRUE,"partly",2,1
+"Cryptonemia obovata","COI",TRUE,"partly",2,1
+"Cryptopleura ruprechtiana","COI",TRUE,"partly",5,1
+"Cryptosiphonia woodii","COI",TRUE,"rocky intertidal",6,2
+"Cryptosula pallasiana","COI",TRUE,"partly",1,1
+"Cucumaria salma","COI",TRUE,"rocky intertidal",22,4
+"Cumagloia andersonii","COI",TRUE,"rocky intertidal",14,2
+"Cutleria cylindrica","COI",TRUE,"partly",4,2
+"Cyanoplax hartwegii","COI",TRUE,"rocky intertidal",8,3
+"Cyanoplax keepiana","COI",TRUE,"rocky intertidal",21,2
+"Cystoseira setchellii","COI",TRUE,"rocky intertidal",7,1
+"Dactylosiphon bullosus","COI",TRUE,"rocky intertidal",7,2
+"Dasya sinicola","COI",TRUE,"rocky intertidal",3,2
+"Dendraster excentricus","COI",FALSE,"not",10,2
+"Dendrochiton thamnoporus","COI",TRUE,"rocky intertidal",1,1
+"Dendronotus venustus","COI",TRUE,"partly",1,1
+"Dermasterias imbricata","COI",TRUE,"rocky intertidal",1,1
+"Desmarestia latifrons","COI",TRUE,"partly",4,1
+"Diadumene lineata","COI",TRUE,"rocky intertidal",1,1
+"Diaphorodoris lirulatocauda","COI",TRUE,"rocky intertidal",1,1
+"Diaulula sandiegensis","COI",TRUE,"rocky intertidal",4,3
+"Dictyopteris undulata","COI",TRUE,"partly",1,1
+"Dictyota flabellata","COI",TRUE,"rocky intertidal",69,7
+"Doris montereyensis","COI",TRUE,"rocky intertidal",2,1
+"Dorvillea moniloceras","COI",TRUE,"rocky intertidal",1,1
+"Doto kya","COI",TRUE,"partly",1,1
+"Echinometra vanbrunti","COI",FALSE,"not",2,1
+"Ectocarpus commensalis","COI",TRUE,"rocky intertidal",20,2
+"Ectopleura marina","COI",TRUE,"partly",45,4
+"Egregia menziesii","COI",TRUE,"rocky intertidal",357,9
+"Elysia hedgpethi","COI",TRUE,"rocky intertidal",5,4
+"Embiotoca jacksoni","COI",FALSE,"not",9,2
+"Embiotoca lateralis","COI",FALSE,"not",1,1
+"Emplectonema viride","COI",TRUE,"rocky intertidal",17,3
+"Enchiridium punctatum","COI",TRUE,"partly",2,1
+"Endectyon hispitumulus","COI",TRUE,"partly",3,1
+"Endocladia muricata","COI",TRUE,"rocky intertidal",189,7
+"Epigamia noroi","COI",TRUE,"rocky intertidal",4,1
+"Erythrocystis saccata","COI",TRUE,"rocky intertidal",21,4
+"Erythrophyllum delesserioides","COI",TRUE,"partly",2,1
+"Eucheilota bakeri","COI",FALSE,"not",42,10
+"Eudendrium californicum","COI",TRUE,"rocky intertidal",40,1
+"Eudistoma psammion","COI",TRUE,"partly",21,4
+"Euherdmania claviformis","COI",TRUE,"partly",2,2
+"Eulalia aviculiseta","COI",TRUE,"rocky intertidal",1,1
+"Eupolymnia heterobranchia","COI",TRUE,"rocky intertidal",1,1
+"Eutrichosiphonia confusa","COI",TRUE,"rocky intertidal",158,3
+"Fredericqia chiton","COI",TRUE,"rocky intertidal",7,2
+"Gelidium coulteri","COI",TRUE,"rocky intertidal",273,17
+"Gelidium kathyanniae","COI",TRUE,"rocky intertidal",16,4
+"Gelidium robustum","COI",TRUE,"rocky intertidal",74,8
+"Gelidium vagum","COI",TRUE,"rocky intertidal",3,1
+"Genyonemus lineatus","COI",FALSE,"not",1,1
+"Girella nigricans","COI",TRUE,"rocky intertidal",2,1
+"Gloiocladia laciniata","COI",TRUE,"rocky intertidal",13,1
+"Gloiosiphonia verticillaris","COI",TRUE,"rocky intertidal",2,1
+"Gobiesox rhessodon","COI",TRUE,"rocky intertidal",1,1
+"Gracilaria papenfussii","COI",TRUE,"partly",1,1
+"Gracilariophila oryzoides","COI",TRUE,"rocky intertidal",2,1
+"Gracilariopsis andersonii","COI",TRUE,"rocky intertidal",322,4
+"Grateloupia californica","COI",TRUE,"rocky intertidal",16,2
+"Gymnothorax mordax","COI",TRUE,"partly",2,1
+"Halichondria bowerbanki","COI",TRUE,"rocky intertidal",14,6
+"Halichondria panicea","COI",TRUE,"rocky intertidal",66,7
+"Haliclystus inabai","COI",TRUE,"rocky intertidal",1,1
+"Halicnemia litorea","COI",TRUE,"rocky intertidal",7,1
+"Haliotis fulgens","COI",TRUE,"partly",1,1
+"Halisarca sacra","COI",TRUE,"rocky intertidal",5,2
+"Halosydna brevisetosa","COI",TRUE,"rocky intertidal",4,1
+"Hamacantha hyaloderma","COI",FALSE,"not",1,1
+"Haminoea virescens","COI",TRUE,"partly",17,3
+"Haplogloia andersonii","COI",TRUE,"rocky intertidal",274,3
+"Hecatonema terminale","COI",TRUE,"rocky intertidal",87,8
+"Hermissenda opalescens","COI",TRUE,"rocky intertidal",15,7
+"Herposiphonia littoralis","COI",TRUE,"rocky intertidal",31,4
+"Herposiphonia secunda","COI",TRUE,"rocky intertidal",11,2
+"Herposiphonia verticillata","COI",TRUE,"rocky intertidal",1,1
+"Heterodontus francisci","COI",FALSE,"not",4,1
+"Holothuria lubrica","COI",TRUE,"rocky intertidal",18,1
+"Hubrechtella juliae","COI",TRUE,"rocky intertidal",2,2
+"Hyalopale zerofskii","COI",FALSE,"not",1,1
+"Hymeniacidon actites","COI",TRUE,"rocky intertidal",1,1
+"Hymeniacidon kitchingi","COI",TRUE,"rocky intertidal",2,1
+"Hymeniacidon perlevis","COI",TRUE,"rocky intertidal",60,7
+"Hypnea johnstonii","COI",TRUE,"rocky intertidal",47,6
+"Hypnea valentiae","COI",TRUE,"partly",2,1
+"Hypsoblennius jenkinsi","COI",TRUE,"rocky intertidal",2,1
+"Hypsypops rubicundus","COI",FALSE,"not",10,3
+"Jania tenella","COI",TRUE,"rocky intertidal",3,1
+"Kaburakia excelsa","COI",TRUE,"rocky intertidal",1,1
+"Kallymenicola penetrans","COI",TRUE,"partly",2,1
+"Kirchenpaueria goodei","COI",TRUE,"partly",44,4
+"Labrisomus multiporosus","COI",TRUE,"rocky intertidal",1,1
+"Labrisomus xanti","COI",TRUE,"rocky intertidal",1,1
+"Laminaria farlowii","COI",FALSE,"not",17,1
+"Laminarionema elsbetiae","COI",TRUE,"rocky intertidal",2,2
+"Laurencia pacifica","COI",TRUE,"rocky intertidal",3,2
+"Leathesia marina","COI",TRUE,"rocky intertidal",142,14
+"Leptosynapta clarki","COI",FALSE,"not",1,1
+"Lissothuria nutriens","COI",TRUE,"rocky intertidal",1,1
+"Lithophyllum grumosum","COI",TRUE,"rocky intertidal",2,1
+"Lithothamnion californicum","COI",TRUE,"rocky intertidal",5,2
+"Lithothamnion montereyicum","COI",TRUE,"partly",37,2
+"Lithothrix aspergillum","COI",TRUE,"rocky intertidal",13,5
+"Littorina keenae","COI",TRUE,"rocky intertidal",10,3
+"Littorina plena","COI",TRUE,"rocky intertidal",9,1
+"Lottia austrodigitalis","COI",TRUE,"rocky intertidal",12,2
+"Lottia conus","COI",TRUE,"rocky intertidal",2,1
+"Lottia digitalis","COI",TRUE,"rocky intertidal",2,1
+"Lottia fenestrata","COI",TRUE,"rocky intertidal",5,1
+"Lottia gigantea","COI",TRUE,"rocky intertidal",1,1
+"Lottia paradigitalis","COI",TRUE,"rocky intertidal",88,2
+"Lottia scabra","COI",TRUE,"rocky intertidal",1,1
+"Lovenia cordiformis","COI",FALSE,"not",3,2
+"Lytechinus pictus","COI",FALSE,"not",3,2
+"Macrocystis pyrifera","COI",FALSE,"not",173,11
+"Manania handi","COI",TRUE,"rocky intertidal",10,1
+"Marphysa californica","COI",TRUE,"partly",15,3
+"Mastocarpus agardhii","COI",TRUE,"rocky intertidal",19,1
+"Mastocarpus cristatus","COI",TRUE,"rocky intertidal",20,1
+"Mastocarpus intermedius","COI",TRUE,"rocky intertidal",166,6
+"Mastocarpus papillatus","COI",TRUE,"rocky intertidal",38,5
+"Mazzaella affinis","COI",TRUE,"rocky intertidal",174,11
+"Mazzaella californica","COI",TRUE,"rocky intertidal",30,2
+"Mazzaella coriacea","COI",TRUE,"rocky intertidal",20,1
+"Mazzaella flaccida","COI",TRUE,"rocky intertidal",367,7
+"Mazzaella leptorhynchos","COI",TRUE,"rocky intertidal",371,9
+"Mazzaella rosea","COI",TRUE,"rocky intertidal",38,3
+"Mazzaella splendens","COI",TRUE,"rocky intertidal",359,6
+"Megabalanus californicus","COI",TRUE,"rocky intertidal",1,1
+"Melobesia mediocris","COI",TRUE,"rocky intertidal",361,11
+"Membranipora membranacea","COI",TRUE,"partly",283,17
+"Membranipora villosa","COI",TRUE,"partly",3,2
+"Mesocentrotus franciscanus","COI",FALSE,"not",4,3
+"Mesogloia japonica","COI",TRUE,"rocky intertidal",1,1
+"Metacarcinus anthonyi","COI",TRUE,"partly",1,1
+"Micrometrus minimus","COI",TRUE,"rocky intertidal",2,1
+"Micropodarke dubia","COI",TRUE,"rocky intertidal",1,1
+"Microspongium stilophorae","COI",TRUE,"partly",8,3
+"Mitrocoma cellularia","COI",FALSE,"not",11,1
+"Mopalia ciliata","COI",TRUE,"rocky intertidal",2,1
+"Mopalia hindsii","COI",TRUE,"rocky intertidal",1,1
+"Myliobatis californica","COI",FALSE,"not",2,2
+"Myrionema balticum","COI",TRUE,"rocky intertidal",30,7
+"Myrionema strangulans","COI",TRUE,"rocky intertidal",10,1
+"Mytilus californianus","COI",TRUE,"rocky intertidal",27,2
+"Mytilus galloprovincialis","COI",TRUE,"rocky intertidal",20,2
+"Navanax inermis","COI",TRUE,"partly",2,1
+"Neanthes acuminata","COI",TRUE,"partly",2,1
+"Neogastroclonium subarticulatum","COI",TRUE,"rocky intertidal",39,7
+"Neorhodomela larix","COI",TRUE,"rocky intertidal",90,2
+"Neorhodomela oregona","COI",TRUE,"rocky intertidal",1,1
+"Neosabellaria cementarium","COI",TRUE,"rocky intertidal",2,2
+"Nerita funiculata","COI",TRUE,"rocky intertidal",13,1
+"Nienburgia andersoniana","COI",TRUE,"partly",83,9
+"Nuttallina californica","COI",TRUE,"rocky intertidal",3,2
+"Nuttallina fluxa","COI",TRUE,"rocky intertidal",4,3
+"Obelia dichotoma","COI",TRUE,"rocky intertidal",32,8
+"Obelia geniculata","COI",TRUE,"rocky intertidal",3,1
+"Octopus bimaculoides","COI",TRUE,"rocky intertidal",10,4
+"Odonthalia floccosa","COI",TRUE,"rocky intertidal",7,1
+"Oligocottus maculosus","COI",TRUE,"rocky intertidal",1,1
+"Oltmannsiellopsis viridis","COI",TRUE,"rocky intertidal",1,1
+"Ophiactis simplex","COI",TRUE,"rocky intertidal",1,1
+"Ophioderma panamense","COI",TRUE,"partly",5,1
+"Ophioplocus esmarki","COI",TRUE,"rocky intertidal",1,1
+"Ophiopteris papillosa","COI",TRUE,"rocky intertidal",7,2
+"Ophiothrix spiculata","COI",TRUE,"partly",25,5
+"Orthopyxis caliculata","COI",TRUE,"rocky intertidal",16,2
+"Orthopyxis everta","COI",TRUE,"rocky intertidal",201,5
+"Oscarella carmela","COI",TRUE,"rocky intertidal",7,2
+"Osmundea spectabilis","COI",TRUE,"rocky intertidal",32,5
+"Ostrea lurida","COI",TRUE,"rocky intertidal",10,3
+"Oxylebius pictus","COI",TRUE,"partly",3,2
+"Pachydictyon coriaceum","COI",TRUE,"partly",2,1
+"Pachygrapsus crassipes","COI",TRUE,"rocky intertidal",30,12
+"Padina boergesenii","COI",TRUE,"rocky intertidal",5,2
+"Panopea generosa","COI",FALSE,"not",2,2
+"Panulirus interruptus","COI",TRUE,"partly",1,1
+"Papenfussiella kuromo","COI",TRUE,"rocky intertidal",23,3
+"Paraclinus integripinnis","COI",TRUE,"rocky intertidal",8,2
+"Paralabrax clathratus","COI",FALSE,"not",2,1
+"Paralichthys californicus","COI",FALSE,"not",5,1
+"Parallorchestes cowani","COI",TRUE,"rocky intertidal",1,1
+"Paranemertes peregrina","COI",TRUE,"rocky intertidal",2,1
+"Patiria miniata","COI",TRUE,"rocky intertidal",18,4
+"Pectinaria californiensis","COI",FALSE,"not",5,2
+"Peltodoris nobilis","COI",TRUE,"partly",1,1
+"Petalonia binghamiae","COI",TRUE,"rocky intertidal",24,4
+"Petalonia fascia","COI",TRUE,"rocky intertidal",77,4
+"Petrospongium rugosum","COI",TRUE,"rocky intertidal",243,12
+"Peyssonnelia meridionalis","COI",TRUE,"partly",8,2
+"Phascolosoma agassizii","COI",TRUE,"rocky intertidal",18,3
+"Phidolopora pacifica","COI",FALSE,"not",1,1
+"Pholoides asperus","COI",TRUE,"partly",1,1
+"Phoronis ijimai","COI",TRUE,"rocky intertidal",3,1
+"Phragmatopoma californica","COI",TRUE,"rocky intertidal",247,16
+"Phycodrys isabellae","COI",TRUE,"partly",1,1
+"Phyllochaetopterus prolifica","COI",TRUE,"partly",2,2
+"Phyllodoce medipapillata","COI",TRUE,"rocky intertidal",1,1
+"Pikea californica","COI",TRUE,"rocky intertidal",2,1
+"Pione carpenteri","COI",TRUE,"rocky intertidal",9,2
+"Pisaster giganteus","COI",TRUE,"partly",7,1
+"Pisaster ochraceus","COI",TRUE,"rocky intertidal",78,7
+"Planosiphon gracilis","COI",TRUE,"rocky intertidal",23,1
+"Platynereis bicanaliculata","COI",TRUE,"rocky intertidal",4,2
+"Pleonosporium squarrulosum","COI",TRUE,"rocky intertidal",1,1
+"Pleurehdera andromeda","COI",FALSE,"not",1,1
+"Pleuronichthys decurrens","COI",FALSE,"not",1,1
+"Plocamium pacificum","COI",TRUE,"rocky intertidal",3,2
+"Plumularia lagenifera","COI",TRUE,"partly",42,1
+"Plumularia setacea","COI",TRUE,"partly",60,4
+"Pollicipes polymerus","COI",TRUE,"rocky intertidal",51,6
+"Polycera atra","COI",TRUE,"partly",1,1
+"Polycirrus californicus","COI",TRUE,"rocky intertidal",9,4
+"Polyneura latissima","COI",TRUE,"partly",45,3
+"Polyorchis haplus","COI",FALSE,"not",1,1
+"Pontogeneia rostrata","COI",TRUE,"rocky intertidal",2,2
+"Prionitis lanceolata","COI",TRUE,"rocky intertidal",55,3
+"Prionitis linearis","COI",TRUE,"rocky intertidal",140,2
+"Proceraea nigropunctata","COI",TRUE,"rocky intertidal",1,1
+"Protohyale frequens","COI",TRUE,"rocky intertidal",20,2
+"Protosuberites denhartogi","COI",TRUE,"rocky intertidal",8,1
+"Pseudocnus californicus","COI",TRUE,"rocky intertidal",5,1
+"Pseudocnus lubricus","COI",TRUE,"rocky intertidal",20,1
+"Pseudolithoderma nigra","COI",TRUE,"rocky intertidal",1,1
+"Pseudopolyneura japonica","COI",TRUE,"partly",2,2
+"Pterochondria woodii","COI",TRUE,"rocky intertidal",1,1
+"Pterocladiella capillacea","COI",TRUE,"rocky intertidal",40,5
+"Pterocladiella luxurians","COI",TRUE,"rocky intertidal",1,1
+"Pterygophora californica","COI",FALSE,"not",4,1
+"Ptilosarcus gurneyi","COI",FALSE,"not",1,1
+"Ptilota densa","COI",TRUE,"partly",1,1
+"Pugettia producta","COI",TRUE,"partly",10,2
+"Pugettia richii","COI",TRUE,"partly",2,1
+"Pyropia perforata","COI",TRUE,"rocky intertidal",11,1
+"Pyropia suborbiculata","COI",TRUE,"rocky intertidal",8,3
+"Rhacochilus vacca","COI",FALSE,"not",1,1
+"Rhododrewia porphyrae","COI",TRUE,"rocky intertidal",10,3
+"Rhodonematella subimmersa","COI",FALSE,"not",6,2
+"Rhodymenia arborescens","COI",TRUE,"partly",13,2
+"Rhodymenia californica","COI",TRUE,"rocky intertidal",8,3
+"Rhodymenia pacifica","COI",TRUE,"rocky intertidal",7,1
+"Romaleon antennarium","COI",TRUE,"partly",7,2
+"Rostanga pulchra","COI",TRUE,"rocky intertidal",7,4
+"Sagartiogeton laceratus","COI",TRUE,"partly",32,2
+"Salishia firma","COI",TRUE,"rocky intertidal",1,1
+"Sardinops sagax","COI",FALSE,"not",9,2
+"Sargassum horneri","COI",TRUE,"partly",1,1
+"Savoiea robusta","COI",TRUE,"rocky intertidal",8,1
+"Schimmelmannia plumosa","COI",TRUE,"rocky intertidal",1,1
+"Schistomeringos annulata","COI",TRUE,"rocky intertidal",2,1
+"Scinaia johnstoniae","COI",TRUE,"rocky intertidal",11,3
+"Scorpaenichthys marmoratus","COI",TRUE,"partly",81,6
+"Scytosiphon dotyi","COI",TRUE,"rocky intertidal",182,12
+"Scytosiphon lomentaria","COI",TRUE,"rocky intertidal",222,3
+"Seriphus politus","COI",FALSE,"not",2,1
+"Smithora naiadum","COI",TRUE,"rocky intertidal",355,7
+"Stenogramma californicum","COI",TRUE,"rocky intertidal",40,2
+"Stenoplax conspicua","COI",TRUE,"rocky intertidal",11,1
+"Stephanocystis osmundacea","COI",TRUE,"partly",81,10
+"Stiliger fuscovittatus","COI",TRUE,"rocky intertidal",1,1
+"Strongylocentrotus purpuratus","COI",TRUE,"rocky intertidal",257,12
+"Suberites lambei","COI",FALSE,"not",3,1
+"Symphyocladiella baileyi","COI",TRUE,"rocky intertidal",2,1
+"Symphyocladiella dendroidea","COI",TRUE,"rocky intertidal",1,1
+"Tanystylum californicum","COI",TRUE,"rocky intertidal",5,1
+"Tegula funebralis","COI",TRUE,"rocky intertidal",5,2
+"Tetraclita rubescens","COI",TRUE,"rocky intertidal",12,4
+"Thalamoporella californica","COI",TRUE,"partly",53,6
+"Thelepus crispus","COI",TRUE,"partly",2,1
+"Themiste dyscrita","COI",TRUE,"rocky intertidal",14,1
+"Theodisca dendritica","COI",TRUE,"rocky intertidal",96,8
+"Thoracophelia mucronata","COI",FALSE,"not",7,2
+"Thormora setosior","COI",TRUE,"partly",20,3
+"Thylacodes squamigerus","COI",TRUE,"rocky intertidal",24,4
+"Topsentia fernaldi","COI",FALSE,"not",1,1
+"Trimusculus reticulatus","COI",TRUE,"rocky intertidal",13,3
+"Triopha maculata","COI",TRUE,"partly",3,3
+"Tumidotheres margarita","COI",FALSE,"not",1,1
+"Turritopsis nutricula","COI",TRUE,"partly",1,1
+"Typhlogobius californiensis","COI",TRUE,"rocky intertidal",3,2
+"Urolophus halleri","COI",FALSE,"not",22,1
+"Vertebrata hendryi","COI",TRUE,"rocky intertidal",75,3
+"Watersipora arcuata","COI",TRUE,"rocky intertidal",27,2
+"Wildemania occidentalis","COI",TRUE,"rocky intertidal",248,2
+"Williamia peltoides","COI",TRUE,"rocky intertidal",1,1
+"Xingyurella turgida","COI",FALSE,"not",33,3
+"Yendoa hakodatensis","COI",TRUE,"partly",10,4
+"Zonaria farlowii","COI",TRUE,"partly",7,2

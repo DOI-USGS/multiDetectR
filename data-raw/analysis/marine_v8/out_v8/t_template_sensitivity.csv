@@ -1,0 +1,22 @@
+"marker","data","alpha","ll","dll_vs_no_heterogeneity","detections_dropped"
+"12S","12S without JVB3105 and JVB3506 (pooled libraries only)",Inf,-6577.12815640704,0,
+"12S","12S without JVB3105 and JVB3506 (pooled libraries only)",8,-6574.67455180547,2.45360460156189,
+"12S","12S without JVB3105 and JVB3506 (pooled libraries only)",4,-6577.68907426968,-0.56091786264551,
+"12S","12S without JVB3105 and JVB3506 (pooled libraries only)",2,-6591.327270605,-14.1991141979606,
+"12S","12S without JVB3105 and JVB3506 (pooled libraries only)",1,-6639.8952389942,-62.7670825871583,
+"12S","12S without JVB3105 and JVB3506 (pooled libraries only)",0.5,-6831.24380176428,-254.115645357238,
+"12S","12S without JVB3105 and JVB3506 (pooled libraries only)",0.25,-7420.57677370495,-843.448617297918,
+"COI","COI, JVB3506 detections need >= 20 reads",Inf,-16026.1073617512,0,1764
+"COI","COI, JVB3506 detections need >= 20 reads",8,-15647.3462168063,378.76114494487,1764
+"COI","COI, JVB3506 detections need >= 20 reads",4,-15522.9473931721,503.159968579075,1764
+"COI","COI, JVB3506 detections need >= 20 reads",2,-15431.0977063444,595.009655406797,1764
+"COI","COI, JVB3506 detections need >= 20 reads",1,-15380.0334108959,646.073950855329,1764
+"COI","COI, JVB3506 detections need >= 20 reads",0.5,-15442.9214428644,583.185918886757,1764
+"COI","COI, JVB3506 detections need >= 20 reads",0.25,-15776.7700335594,249.337328191763,1764
+"COI","COI, JVB3506 detections need >= 50 reads",Inf,-14703.9331274397,0,2917
+"COI","COI, JVB3506 detections need >= 50 reads",8,-14480.5237261505,223.409401289193,2917
+"COI","COI, JVB3506 detections need >= 50 reads",4,-14416.1694523582,287.763675081516,2917
+"COI","COI, JVB3506 detections need >= 50 reads",2,-14368.4876248984,335.445502541297,2917
+"COI","COI, JVB3506 detections need >= 50 reads",1,-14349.2746352477,354.658492192018,2917
+"COI","COI, JVB3506 detections need >= 50 reads",0.5,-14437.2681735188,266.664953920905,2917
+"COI","COI, JVB3506 detections need >= 50 reads",0.25,-14773.6114434683,-69.6783160286104,2917

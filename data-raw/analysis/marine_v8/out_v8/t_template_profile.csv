@@ -1,0 +1,59 @@
+"marker","step","data","alpha","w_low","rho","ll","U"
+"12S","alpha, multipliers held","all",Inf,,,-10607.007294163,10.3924023954042
+"12S","alpha, multipliers held","all",8,,,-10419.6249317396,10.4874251827632
+"12S","alpha, multipliers held","all",4,,,-10352.4103591725,10.5023252350663
+"12S","alpha, multipliers held","all",2,,,-10326.9345494652,10.5767577882876
+"12S","alpha, multipliers held","all",1,,,-10374.1938278941,10.7765668043704
+"12S","alpha, multipliers held","all",0.5,,,-10638.4397789628,10.7733608464181
+"12S","alpha, multipliers held","all",0.25,,,-11355.3633665628,10.4569504336796
+"12S","alpha, multipliers held","all",0.1,,,-13364.8281801466,11.2574406213827
+"12S","two-class, multipliers held","all",,0.3,0.02,-10816.2157276943,10.541858009787
+"12S","two-class, multipliers held","all",,0.5,0.02,-11160.5618475791,10.7991190810239
+"12S","two-class, multipliers held","all",,0.7,0.02,-11456.8776176404,10.6797218957188
+"12S","two-class, multipliers held","all",,0.3,0.1,-10454.3405282228,10.4316642916586
+"12S","two-class, multipliers held","all",,0.5,0.1,-10491.5260335269,10.7011196578903
+"12S","two-class, multipliers held","all",,0.7,0.1,-10506.149402387,10.7905025399126
+"12S","two-class, multipliers held","all",,0.3,0.3,-10382.3576394799,10.4436448929676
+"12S","two-class, multipliers held","all",,0.5,0.3,-10350.9454938513,10.5082391351491
+"12S","two-class, multipliers held","all",,0.7,0.3,-10346.581455126,10.588582059396
+"12S","alpha, multipliers re-chosen","all",Inf,,,-10613.1854081417,10.3153781974912
+"12S","alpha, multipliers re-chosen","all",8,,,-10421.5576555364,10.3601762390698
+"12S","alpha, multipliers re-chosen","all",4,,,-10346.9349357562,10.3522694890998
+"12S","alpha, multipliers re-chosen","all",2,,,-10307.1963609554,10.4680649376293
+"12S","alpha, multipliers re-chosen","all",1,,,-10348.1083235011,10.7346940926903
+"12S","alpha, multipliers re-chosen","all",0.5,,,-10598.2182797157,10.7193288326772
+"12S","alpha, multipliers re-chosen","all",0.25,,,-11307.0080631242,10.4702596661333
+"12S","alpha, multipliers re-chosen","all",0.1,,,-13303.1666450579,11.199099030511
+"COI","alpha, multipliers held","all",Inf,,,-17893.2411537782,295.308007404348
+"COI","alpha, multipliers held","all",8,,,-17404.879147469,291.823650406515
+"COI","alpha, multipliers held","all",4,,,-17224.005035535,290.731831652619
+"COI","alpha, multipliers held","all",2,,,-17079.146646042,289.746217382564
+"COI","alpha, multipliers held","all",1,,,-17001.1070059464,279.513508580496
+"COI","alpha, multipliers held","all",0.5,,,-17061.0713358372,262.297901629827
+"COI","alpha, multipliers held","all",0.25,,,-17429.2487900923,259.705946367751
+"COI","alpha, multipliers held","all",0.1,,,-18587.7399826639,303.045428838608
+"COI","two-class, multipliers held","all",,0.3,0.02,-17353.9451263745,286.590326245616
+"COI","two-class, multipliers held","all",,0.5,0.02,-17548.0005361683,282.475776191705
+"COI","two-class, multipliers held","all",,0.7,0.02,-17852.8874610823,294.73651250261
+"COI","two-class, multipliers held","all",,0.3,0.1,-17062.2499595731,286.3108272276
+"COI","two-class, multipliers held","all",,0.5,0.1,-17055.8038596536,283.586221776794
+"COI","two-class, multipliers held","all",,0.7,0.1,-17155.6465346457,276.65735530619
+"COI","two-class, multipliers held","all",,0.3,0.3,-17239.2618022787,290.004205782953
+"COI","two-class, multipliers held","all",,0.5,0.3,-17243.7241639956,289.552140350448
+"COI","two-class, multipliers held","all",,0.7,0.3,-17315.6921195857,289.083036097716
+"COI","alpha, multipliers held","without JVB3506",Inf,,,-13151.5797254153,290.219670282656
+"COI","alpha, multipliers held","without JVB3506",8,,,-13154.6133714177,290.335604645449
+"COI","alpha, multipliers held","without JVB3506",4,,,-13147.569084256,290.808533070846
+"COI","alpha, multipliers held","without JVB3506",2,,,-13149.1742966814,291.4734272989
+"COI","alpha, multipliers held","without JVB3506",1,,,-13174.7336705893,285.448624868766
+"COI","alpha, multipliers held","without JVB3506",0.5,,,-13266.8010526799,277.25960175316
+"COI","alpha, multipliers held","without JVB3506",0.25,,,-13592.5770971201,261.731917447394
+"COI","alpha, multipliers held","without JVB3506",0.1,,,-14618.1731655747,243.171209203396
+"COI","alpha, multipliers re-chosen","all",Inf,,,-18063.2086092053,323.441352993429
+"COI","alpha, multipliers re-chosen","all",8,,,-17478.9065363669,319.229890699467
+"COI","alpha, multipliers re-chosen","all",4,,,-17263.2436395108,314.174332125021
+"COI","alpha, multipliers re-chosen","all",2,,,-17080.0709985568,306.366727346807
+"COI","alpha, multipliers re-chosen","all",1,,,-16980.9438303741,296.128963821561
+"COI","alpha, multipliers re-chosen","all",0.5,,,-17023.2399414694,282.219756771483
+"COI","alpha, multipliers re-chosen","all",0.25,,,-17327.920467197,267.585224959554
+"COI","alpha, multipliers re-chosen","all",0.1,,,-18434.1124952742,281.073867261643
