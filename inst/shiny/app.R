@@ -16,7 +16,7 @@ library(multiDetectR)
 max_levels <- 8L
 max_targets <- 20L
 
-## Default per-unit costs for a depth, largest unit first. Up to three levels
+## Default per-unit costs for a depth, outermost unit first. Up to three levels
 ## this is 200, 20, 2 (tenfold steps). Deeper surveys spread the costs evenly
 ## on a log scale between 200 and 2, so the default budget still buys at least
 ## one unit at level 1 at every depth the slider allows.
@@ -86,11 +86,11 @@ level_label <- function(i, d) {
   }
   if (i == 1L) {
     return(HTML(jx(
-      sprintf("Level %d: largest unit (outermost), the one you report on", i),
+      sprintf("Level %d: outermost unit, the one you report on", i),
       sprintf("Level %d: outermost (reporting)", i))))
   }
   if (i == d) {
-    return(HTML(jx(sprintf("Level %d: smallest unit (innermost)", i),
+    return(HTML(jx(sprintf("Level %d: innermost unit", i),
                    sprintf("Level %d: innermost", i))))
   }
   HTML(sprintf("Level %d", i))
@@ -209,9 +209,9 @@ ui <- fluidPage(
                  "The two numbers per level"))),
       p(HTML(jx(
         paste0(
-          "Level 1 is the largest unit, the one you report on, such as a ",
+          "Level 1 is the outermost unit, the one you report on, such as a ",
           "site.\n",
-          "The smallest level might be a lab replicate.\n",
+          "The innermost level might be a lab replicate.\n",
           "A <b>unit</b> is one thing you collect or test at a level, such ",
           "as one site, one water sample, or one replicate.\n",
           "For each level, you supply two numbers:"),
@@ -237,14 +237,23 @@ ui <- fluidPage(
         ,
         tags$li(HTML(jx(
           paste0(
-            "<b>Cost per unit (<i>c</i>)</b>: what one more unit costs, not ",
-            "counting the cost of what is inside it.\n",
-            "For example, a water sample might cost $40, not counting the ",
-            "lab replicates run on it."),
+            "<b>Cost per unit (<i>c</i>)</b>: what adding another unit ",
+            "would cost, not counting the cost of any inner units.\n",
+            "For example, taking a water sample in the field might cost $40 ",
+            "to collect, not counting the replicates run on it back in the ",
+            "lab.\n",
+            "A cost you pay once for each sample, such as extracting its ",
+            "DNA, belongs to the sample.\n",
+            "A cost you pay for each replicate belongs to the replicate ",
+            "level."),
           paste0(
             "<b><i>c</i><sub><i>i</i></sub></b> (marginal cost): the cost ",
-            "of one level-<i>i</i> unit, excluding the cost of whatever it ",
-            "contains."))))
+            "of one more level-<i>i</i> unit, excluding the cost of every ",
+            "unit nested inside it.\n",
+            "A cost paid once per level-<i>i</i> unit, such as one DNA ",
+            "extraction per water sample, belongs in ",
+            "<i>c</i><sub><i>i</i></sub>; a cost paid per inner unit belongs ",
+            "to the inner level."))))
       ),
       p(HTML(jx(
         paste0(
@@ -316,8 +325,9 @@ ui <- fluidPage(
           "literature.\n",
           "The <i>Estimate detection chances</i> tab gives a rough 95% range ",
           "for each chance.\n",
-          "If you send <i>All three</i> values to the first single-species ",
-          "tab, you can turn on <i>Show uncertainty</i>.\n",
+          "If you send <i>All three</i> values to the <i>Single species</i> ",
+          "tab, you can turn on <i>Show uncertainty</i> there.\n",
+          "The other tabs do not show uncertainty.\n",
           "The tab then shows the best design for the average, the low end, ",
           "and the high end.\n",
           "Setting every level to its low end at once is more extreme than a ",
@@ -332,9 +342,10 @@ ui <- fluidPage(
           "The <i>Estimate detection chances</i> tab returns the posterior ",
           "mean and a 95% credible interval for each ",
           "&theta;<sub><i>i</i></sub>.\n",
-          "Sending <i>All three</i> to the first single-species tab and ",
+          "Sending <i>All three</i> to the <i>Single species</i> tab and ",
           "turning on <i>Show uncertainty</i> solves the design at the ",
           "posterior mean, the lower bound, and the upper bound.\n",
+          "Only that tab propagates the uncertainty.\n",
           "Setting every level to its bound at once is more extreme than a ",
           "95% interval on the result, so the rows are a sensitivity check.\n",
           "For a posterior-simulation version, use ",
@@ -383,8 +394,8 @@ ui <- fluidPage(
       tags$ul(
         tags$li(HTML(jx(
           paste0(
-            "<b>Single species (per-unit cost).</b>\n",
-            "Start here.\n",
+            "<b>Single species.</b>\n",
+            "This is the simplest case.\n",
             "Enter the number of levels, plus the detection chance and cost ",
             "per unit at each level.\n",
             "Then enter either your budget or the chance of detection you ",
@@ -392,9 +403,15 @@ ui <- fluidPage(
             "You get the recommended design, a chart of detection against ",
             "budget, and a check of whether the design is balanced.\n",
             "You can also compare it with a design you enter, and you can ",
-            "export a reproducible R script."),
+            "export a reproducible R script.\n",
+            "If a level has a one-time setup cost, such as $500 to get a ",
+            "field crew started, tick <i>Add one-time setup costs</i>.\n",
+            "A setup cost at level 1 only reduces the money left for ",
+            "sampling, so the answer stays exact.\n",
+            "Setup costs at lower levels change the best design, so the tool ",
+            "searches for it instead of using a formula."),
           paste0(
-            "<b>Single species (per-unit cost).</b>\n",
+            "<b>Single species.</b>\n",
             "Set the number of levels, &theta;<sub><i>i</i></sub> and ",
             "<i>c</i><sub><i>i</i></sub> at each level, and either a fixed ",
             "budget (maximize detection) or a required detection ",
@@ -402,48 +419,23 @@ ui <- fluidPage(
             "The tool returns the per-level design, the budget-detection ",
             "frontier with the integer step function, an optimality audit, ",
             "and an optional comparison with a design you enter.\n",
-            "One click exports a reproducible R script.")))),
+            "One click exports a reproducible R script.\n",
+            "Ticking <i>Add one-time setup costs</i> adds a fixed cost at ",
+            "each level, paid once per unit of the level above.\n",
+            "An outermost fixed cost only reduces the budget, so the exact ",
+            "closed form still applies; inner fixed costs reshape the ",
+            "design, so the tool uses numerical optimization.")))),
         tags$li(HTML(jx(
           paste0(
-            "<b>Single species (setup cost, largest unit).</b>\n",
-            "Use this tab when the largest unit also has a one-time setup ",
-            "cost.\n",
-            "For example, a field crew might cost $500 to get started and ",
-            "$100 for each site.\n",
-            "A one-time cost only reduces the money left for sampling.\n",
-            "Thus, the best design for the lower levels stays the same, and ",
-            "the answer is exact."),
-          paste0(
-            "<b>Single species (fixed + per-unit, outermost).</b>\n",
-            "Use this tab when the outermost level carries a one-time fixed ",
-            "cost, such as a field crew's mobilization, on top of its ",
-            "per-unit cost.\n",
-            "That cost only reduces the budget without changing the inner ",
-            "design, so the tab keeps the exact closed-form solution.")))),
-        tags$li(HTML(jx(
-          paste0(
-            "<b>Single species (setup cost, every level).</b>\n",
-            "Use this tab when any level has a one-time setup cost.\n",
-            "Examples include a crew's start-up cost, a setup at each site, ",
-            "and a setup for each sample.\n",
-            "These costs change the best design, so the tool searches for it ",
-            "instead of using a formula."),
-          paste0(
-            "<b>Single species (fixed + per-unit, all levels).</b>\n",
-            "Use this tab when any level carries a one-time fixed cost.\n",
-            "Fixed costs at inner levels reshape the optimal design, so this ",
-            "tab uses numerical optimization instead of the closed ",
-            "form.")))),
-        tags$li(HTML(jx(
-          paste0(
-            "<b>Several species at once (multispecies assemblage).</b>\n",
+            "<b>Several targets at once (multispecies assemblage).</b>\n",
             "Use this tab when several species share one survey but differ ",
             "in how easy they are to detect.\n",
             "Enter each species' detection chance at every level, either in ",
             "the table or in a CSV file.\n",
             "Also enter a weight for how much you care about each species.\n",
             "The tool returns one design for the whole set.\n",
-            "The hardest-to-find species have the most influence on that ",
+            "The hardest-to-find (or highest priority) species have the most ",
+            "influence on that ",
             "design."),
           paste0(
             "<b>Multispecies assemblage.</b>\n",
@@ -457,7 +449,8 @@ ui <- fluidPage(
         tags$li(HTML(jx(
           paste0(
             "<b>Compare methods or places (branches).</b>\n",
-            "Use this tab when your options do not sit inside one another.\n",
+            "Use this tab when your options are not interchangeable in terms of ",
+            "price, efficacy, or biases.\n",
             "Examples include two methods applied to the same sample and ",
             "separate places to sample.\n",
             "For each option, enter the chance that one unit finds each ",
@@ -478,14 +471,14 @@ ui <- fluidPage(
             "Use this tab when you do not know your detection chances.\n",
             "Enter counts of successes and trials for each level to get a ",
             "rough estimate and a 95% range for each chance.\n",
-            "You can then send the estimates to the other tabs."),
+            "You can then send the estimates to the Single species tab."),
           paste0(
             "<b>Estimating &theta; (rough Beta calculator).</b>\n",
             "Enter successes and trials at each level to get the posterior ",
             "mean, median, and 95% credible interval from a Beta(1, 1) ",
             "prior.\n",
-            "The estimates can be sent to the other tabs, and they do not ",
-            "account for imperfect detection."))))
+            "The estimates can be sent to the Single species tab, and they ",
+            "do not account for imperfect detection."))))
       ),
       p(HTML(paste0(
         "<b>Reference:</b> Lafferty KD, Larson DM, Spear SF, Schulte N, Coombs ",
@@ -506,7 +499,8 @@ ui <- fluidPage(
     ## Tab 1: single species                                              ##
     ## ------------------------------------------------------------------ ##
     tabPanel(
-    "Single species (per-unit cost)",
+    "Single species",
+    value = "Single species",
     br(),
   sidebarLayout(
     sidebarPanel(
@@ -514,7 +508,7 @@ ui <- fluidPage(
       helpText(
         HTML(jx(
           paste0(
-            "Level 1 is the largest unit, the one you report on, such as a ",
+            "Level 1 is the outermost unit, the one you report on, such as a ",
             "site.\n",
             "For each level, enter the detection chance and the cost per ",
             "unit."),
@@ -529,7 +523,32 @@ ui <- fluidPage(
                   HTML(jx("Number of levels (depth, <i>d</i>)",
                           "Number of levels (depth)")),
                   min = 1L, max = max_levels, value = 3L, step = 1L),
+      checkboxInput("use_setup",
+                    HTML(jx("Add one-time setup costs (fixed costs)",
+                            "Add per-level fixed costs")),
+                    value = FALSE),
+      helpText(HTML(jx(
+        paste0(
+          "A setup cost is paid once for each unit of the level above, ",
+          "such as $500 to get a field crew started.\n",
+          "Leave this off if every cost grows with the number of units."),
+        paste0(
+          "A level's fixed cost is paid once per unit of the level above ",
+          "it, on top of its per-unit cost.")))),
       uiOutput("level_inputs"),
+      conditionalPanel(
+        "input.use_setup == true",
+        helpText(HTML(jx(
+          paste0(
+            "With setup costs below level 1, the tool can only aim to find ",
+            "the target at least once, and it cannot check every design.\n",
+            "The budget chart and the balance check assume no setup costs, ",
+            "so they are not shown."),
+          paste0(
+            "With inner fixed costs only the detection goal is available, ",
+            "and exhaustive search is off.\n",
+            "The frontier and the optimality audit assume no fixed costs, ",
+            "so they are not shown."))))),
       radioButtons("goal", HTML(jx("What counts as success?", "Goal")),
                    choiceNames = goal_choices()$names,
                    choiceValues = goal_choices()$values,
@@ -609,7 +628,7 @@ ui <- fluidPage(
         helpText(HTML(jx(
           paste0(
             "Enter how many units you would take at each level, starting ",
-            "with the largest unit.\n",
+            "with the outermost unit.\n",
             "The tool shows your design next to the best design.\n",
             "It reports each design's chance of detection and cost, so you ",
             "can see what your choice gives up."),
@@ -635,8 +654,8 @@ ui <- fluidPage(
       h4("Design by level"),
       helpText(HTML(jx(
         paste0(
-          "This table has one row for each level, from the largest unit ",
-          "(level 1) to the smallest.\n",
+          "This table has one row for each level, from the outermost unit ",
+          "(level 1) to the innermost.\n",
           "The first columns repeat what you entered.\n",
           "The <b>number to take</b> column is the recommended design.\n",
           "It tells you how many units to take within each unit of the ",
@@ -667,6 +686,7 @@ ui <- fluidPage(
           "&kappa;<sub>1</sub> at the outermost level summarizes the whole ",
           "hierarchy and drives the budget-detection curve below.")))),
       tableOutput("design_table"),
+      uiOutput("breakdown_section"),
       uiOutput("scen_section"),
       uiOutput("unc_more"),
       h4(HTML(jx("How detection improves with budget (budget-detection frontier)",
@@ -734,254 +754,12 @@ ui <- fluidPage(
   )
   ), # end Tab 1
 
-    ## ------------------------------------------------------------------ ##
-    ## Tab 1b: fixed + per-unit cost, OUTERMOST level only (closed form)    ##
-    ## ------------------------------------------------------------------ ##
-    tabPanel(
-    HTML(jx("Single species (setup cost, largest unit)",
-            "Single species (fixed + per-unit, outermost)")),
-    value = "Single species (fixed + per-unit, outermost)",
-    br(),
-    sidebarLayout(
-      sidebarPanel(
-        width = 4,
-        helpText(HTML(jx(
-          paste0(
-            "This tab works like <b>Single species</b>, but the largest unit ",
-            "also has a <b>one-time setup cost</b> (fixed cost).\n",
-            "For example, a field crew might cost $500 to get started and ",
-            "$100 for each site.\n",
-            "A one-time cost only reduces the money left for sampling.\n",
-            "Thus, the best design for the lower levels does not change, ",
-            "and the answer stays <b>exact</b>.\n",
-            "If lower levels also have setup costs, use the ",
-            "<b>setup cost, every level</b> tab."),
-          paste0(
-            "This tab works like <b>Single species</b>, but the ",
-            "<b>outermost</b> level also carries a <b>one-time fixed ",
-            "cost</b> on top of its per-unit cost.\n",
-            "For example, a field crew costs a flat amount to mobilize plus ",
-            "a per-site amount.\n",
-            "A one-time cost at the outermost level only reduces the budget ",
-            "available for sampling, without changing the optimal inner ",
-            "design, so the tab uses the <b>exact closed-form ",
-            "solution</b>.\n",
-            "For fixed costs at inner levels, use the <b>all levels</b> ",
-            "tab.")))),
-        sliderInput("f_d",
-                    HTML(jx("Number of levels (depth, <i>d</i>)",
-                            "Number of levels (depth)")),
-                    min = 1L, max = max_levels, value = 3L, step = 1L),
-        numericInput("f_fixed",
-                     HTML(jx("One-time setup cost (fixed cost, largest unit)",
-                             "One-time fixed cost (outermost level)")),
-                     value = 500, min = 0, step = 50),
-        helpText(HTML(paste0(
-          "You pay this cost once, such as for crew mobilization or travel ",
-          "to the study area.\n",
-          "Set it to 0 to match the Single species tab."))),
-        uiOutput("f_level_inputs"),
-        radioButtons("f_goal", HTML(jx("What counts as success?", "Goal")),
-                     choiceNames = goal_choices()$names,
-                     choiceValues = goal_choices()$values,
-                     selected = "detection"),
-        helpText(HTML(jx(
-          paste0(
-            "Choose the first option to find the target at least once.\n",
-            "Choose the second to maximize how many samples test positive."),
-          paste0(
-            "The detection goal maximizes the chance of at least one ",
-            "detection.\n",
-            "The count goal maximizes the expected number of positive ",
-            "level-1 samples.")))),
-        radioButtons("f_constraint",
-                     HTML(jx("What do you want to do?",
-                             "Which optimization problem?")),
-                     choiceNames = problem_choices()$names,
-                     choiceValues = problem_choices()$values,
-                     selected = "budget"),
-        conditionalPanel(
-          "input.f_constraint == 'budget'",
-          numericInput("f_budget", "Budget", value = 5000, min = 0,
-                       step = 100)
-        ),
-        conditionalPanel(
-          "input.f_constraint == 'P_target'",
-          numericInput("f_P_target",
-                       HTML(jx("Chance of detection you need (<i>P</i><sup>*</sup>, 0 to 1)",
-                               "Required detection probability")),
-                       value = 0.95, min = 0.01, max = 0.999, step = 0.01)
-        ),
-        checkboxInput("f_integer",
-                      HTML(jx("Whole numbers only (integer counts, so no half samples)",
-                              "Integer replicate counts")),
-                      value = TRUE),
-        hr(),
-        checkboxInput(
-          "f_show_uncert",
-          HTML(jx("Show uncertainty (low and high estimates)",
-                  "Show uncertainty (lower and upper scenarios)")),
-          value = FALSE),
-        actionButton("f_calc", "Calculate", class = "btn-primary",
-                     width = "100%"),
-        uiOutput("f_stale_note"),
-        hr(),
-        downloadButton("f_download_script", "Download R script")
-      ),
-      mainPanel(
-        width = 8,
-        h4("Inputs used for these results"),
-        helpText(HTML(paste0(
-          "The results below used these settings.\n",
-          "After you change an input, press <b>Calculate</b> to refresh the ",
-          "results."))),
-        tableOutput("f_inputs_used"),
-        verbatimTextOutput("f_headline"),
-        h4("Design by level"),
-        helpText(HTML(jx(
-          paste0(
-            "This table shows the recommended design, one row per level.\n",
-            "The cost per unit at level 1 leaves out the one-time setup ",
-            "cost, which the summary above reports separately."),
-          paste0(
-            "The table shows the optimized design, one row per level.\n",
-            "The unit cost at level 1 is the per-unit (marginal) cost, and ",
-            "the one-time fixed cost appears separately in the summary ",
-            "above.")))),
-        tableOutput("f_design_table"),
-        uiOutput("f_scen_section"),
-        uiOutput("f_unc_more"),
-        h4("Budget breakdown"),
-        helpText(HTML(paste0(
-          "This table shows how the budget splits between the one-time setup ",
-          "cost and the sampling that remains."))),
-        tableOutput("f_breakdown_table")
-      )
-    )
-    ), # end Tab 1b
-
-    ## ------------------------------------------------------------------ ##
-    ## Tab 1c: fixed + per-unit cost, ALL levels (numerical)               ##
-    ## ------------------------------------------------------------------ ##
-    tabPanel(
-    HTML(jx("Single species (setup cost, every level)",
-            "Single species (fixed + per-unit, all levels)")),
-    value = "Single species (fixed + per-unit, all levels)",
-    br(),
-    sidebarLayout(
-      sidebarPanel(
-        width = 4,
-        helpText(HTML(jx(
-          paste0(
-            "This tab works like <b>Single species</b>, but <b>each ",
-            "level</b> can have a <b>one-time setup cost</b> (fixed ",
-            "cost).\n",
-            "Examples include a crew's start-up cost, a setup at each site, ",
-            "and a setup for each sample.\n",
-            "You pay a level's setup cost once for each unit of the level ",
-            "above it.\n",
-            "These costs change what the best design looks like, so the tab ",
-            "<b>searches for the best design</b> instead of using a ",
-            "formula.\n",
-            "Set any setup cost to 0 to leave it out."),
-          paste0(
-            "This tab works like <b>Single species</b>, but <b>each ",
-            "level</b> can carry a <b>one-time fixed cost</b> on top of its ",
-            "per-unit cost.\n",
-            "Examples include a field crew mobilization, a per-site setup, ",
-            "and a per-sample setup.\n",
-            "A level's fixed cost is paid once per unit of the level above ",
-            "it.\n",
-            "Fixed costs at inner levels reshape the optimal design, so this ",
-            "tab uses <b>numerical optimization</b> instead of the closed ",
-            "form.\n",
-            "Set any fixed cost to 0 to drop it.")))),
-        sliderInput("g_d",
-                    HTML(jx("Number of levels (depth, <i>d</i>)",
-                            "Number of levels (depth)")),
-                    min = 1L, max = max_levels, value = 3L, step = 1L),
-        uiOutput("g_level_inputs"),
-        helpText(HTML(jx(
-          paste0(
-            "Each level has a detection chance, a cost per unit, and a ",
-            "one-time setup cost."),
-          paste0(
-            "Each level has a detectability &theta;, a per-unit cost ",
-            "<i>c</i>, and a one-time fixed cost.")))),
-        radioButtons("g_constraint",
-                     HTML(jx("What do you want to do?",
-                             "Which optimization problem?")),
-                     choiceNames = problem_choices()$names,
-                     choiceValues = problem_choices()$values,
-                     selected = "budget"),
-        helpText(HTML(jx(
-          paste0(
-            "Success here means finding the target at least once.\n",
-            "The tool cannot count positive samples when lower levels have ",
-            "setup costs."),
-          paste0(
-            "This tab uses the detection goal.\n",
-            "The count goal is not available with inner-level fixed ",
-            "costs.")))),
-        conditionalPanel(
-          "input.g_constraint == 'budget'",
-          numericInput("g_budget", "Budget", value = 5000, min = 0,
-                       step = 100)
-        ),
-        conditionalPanel(
-          "input.g_constraint == 'P_target'",
-          numericInput("g_P_target",
-                       HTML(jx("Chance of detection you need (<i>P</i><sup>*</sup>, 0 to 1)",
-                               "Required detection probability")),
-                       value = 0.95, min = 0.01, max = 0.999, step = 0.01)
-        ),
-        checkboxInput("g_integer",
-                      HTML(jx("Whole numbers only (integer counts, so no half samples)",
-                              "Integer replicate counts")),
-                      value = TRUE),
-        hr(),
-        checkboxInput(
-          "g_show_uncert",
-          HTML(jx("Show uncertainty (low and high estimates)",
-                  "Show uncertainty (lower and upper scenarios)")),
-          value = FALSE),
-        actionButton("g_calc", "Calculate", class = "btn-primary",
-                     width = "100%"),
-        uiOutput("g_stale_note"),
-        hr(),
-        downloadButton("g_download_script", "Download R script")
-      ),
-      mainPanel(
-        width = 8,
-        h4("Inputs used for these results"),
-        helpText(HTML(paste0(
-          "The results below used these settings.\n",
-          "After you change an input, press <b>Calculate</b> to refresh the ",
-          "results."))),
-        tableOutput("g_inputs_used"),
-        verbatimTextOutput("g_headline"),
-        h4("Design by level"),
-        helpText(HTML(paste0(
-          "This table shows the recommended design, one row per level, with ",
-          "each level's cost per unit and setup cost."))),
-        tableOutput("g_design_table"),
-        uiOutput("g_scen_section"),
-        uiOutput("g_unc_more"),
-        h4("Budget breakdown"),
-        helpText(HTML(paste0(
-          "This table shows how the budget splits between the setup costs ",
-          "and the per-unit sampling that remains.\n",
-          "The setup costs are added up over the whole design."))),
-        tableOutput("g_breakdown_table")
-      )
-    )
-    ), # end Tab 1c
 
     ## ------------------------------------------------------------------ ##
     ## Tab 2: multispecies assemblage                                     ##
     ## ------------------------------------------------------------------ ##
     tabPanel(
-    HTML(jx("Several species at once (multispecies assemblage)",
+    HTML(jx("Several targets at once (multispecies assemblage)",
             "Multispecies assemblage")),
     value = "Multispecies assemblage",
     br(),
@@ -996,7 +774,8 @@ ui <- fluidPage(
             "<i>weight</i> for how much you care about that target (equal by ",
             "default).\n",
             "The tool returns one design for the whole set.\n",
-            "The hardest-to-find targets have the most influence on that ",
+            "The hardest-to-find (or highest priority) targets have the most ",
+            "influence on that ",
             "design."),
           paste0(
             "Several targets (for example, species) share one survey but ",
@@ -1106,7 +885,7 @@ ui <- fluidPage(
             "The tool finds the best shared design again at each budget.\n",
             "The marked point is your current budget.\n",
             "Detection rises steeply at first and then levels off, because ",
-            "the hardest-to-find targets set the limit."),
+            "the hardest-to-find (or highest priority) targets set the limit."),
           paste0(
             "The chart shows the weighted detection <i>D</i> that the ",
             "assemblage reaches as the budget grows, with the shared design ",
@@ -1135,8 +914,8 @@ ui <- fluidPage(
         width = 4,
         helpText(HTML(jx(
           paste0(
-            "Use this tab when your options do <b>not</b> sit inside one ",
-            "another.\n",
+            "Use this tab when your options are <b>not</b> interchangeable ",
+            "in terms of price, efficacy, or biases.\n",
             "Examples include two methods applied to the same material and ",
             "separate places to sample.\n",
             "The tool returns how to split a budget across the options to ",
@@ -1222,12 +1001,18 @@ ui <- fluidPage(
       paste0(
         "The other tabs need a detection chance for every level.\n",
         "This tab helps you get a rough estimate of each one from simple ",
-        "counts."),
+        "counts.\n",
+        "Designs are often robust to small errors in these chances, and ",
+        "<i>Show uncertainty</i> on the Single species tab shows how much ",
+        "your design depends on them."),
       paste0(
         "The other tabs need a conditional detectability ",
         "&theta;<sub><i>i</i></sub> at every level.\n",
         "This tab gives a rough estimate of each one from counts of ",
-        "successes and trials.")))),
+        "successes and trials.\n",
+        "Optimal designs are often robust to small errors in &theta;, and ",
+        "<i>Show uncertainty</i> on the Single species tab shows how ",
+        "sensitive a design is to them.")))),
     tabsetPanel(
       id = "est_tabs",
 
@@ -1301,6 +1086,8 @@ ui <- fluidPage(
               "The credible interval is the range that has a 95% probability ",
               "of containing the true detection chance, given your counts ",
               "and the flat prior.\n",
+              "More trials narrow the interval, so larger samples tighten ",
+              "the estimate.\n",
               "You can also enter counts from the literature, and decimals ",
               "are allowed.\n",
               "For example, a published detection chance of 0.4 from about ",
@@ -1313,6 +1100,7 @@ ui <- fluidPage(
               "The calculator reports the posterior mean, the posterior ",
               "median, and the 95% equal-tailed credible interval from the ",
               "2.5% and 97.5% quantiles (<code>qbeta()</code> in R).\n",
+              "The interval narrows as the number of trials grows.\n",
               "Counts can be non-integers, for example expected counts from ",
               "the literature.")))),
           h4("How to get your data"),
@@ -1421,41 +1209,28 @@ ui <- fluidPage(
                          width = "100%"),
             uiOutput("e_stale_note"),
             hr(),
-            h5(HTML(jx("Send these detection chances to other tabs",
-                       "Send the estimates to other tabs"))),
+            h5(HTML(jx("Send these detection chances to the Single species tab",
+                       "Send the estimates to the Single species tab"))),
             helpText(HTML(jx(
               paste0(
                 "Press Calculate first.\n",
-                "This replaces the detection chances on the tabs you ",
-                "choose.\n",
+                "This replaces the detection chances on the Single species ",
+                "tab.\n",
                 "It does not change costs or budgets.\n",
-                "On the Several species tab, it fills the first target's ",
-                "row.\n",
-                "If you choose <i>All three</i>, every tab you pick gets the ",
-                "average, and the first tab (Single species, per-unit cost) ",
-                "also shows a best design for the low end and the high end."),
+                "If you choose <i>All three</i>, that tab shows the best ",
+                "design for the average, the low end, and the high end.\n",
+                "The Several targets tab cannot use these estimates, because ",
+                "it needs detection chances for each species and does not ",
+                "show uncertainty, so enter its values there."),
               paste0(
                 "Press Calculate first.\n",
-                "This replaces &theta;<sub><i>i</i></sub> on the tabs you ",
-                "choose, and it does not change costs or budgets.\n",
-                "On the multispecies tab, it fills the first target's ",
-                "row.\n",
-                "If you choose <i>All three</i>, every tab you pick gets the ",
-                "posterior mean, and the first tab also shows a design for ",
-                "the lower and the upper scenario.")))),
-            checkboxGroupInput(
-              "e_fill_tabs", NULL,
-              choiceNames = list(
-                HTML(jx("Single species (per-unit cost)",
-                        "Single species (per-unit cost)")),
-                HTML(jx("Single species (setup cost, largest unit)",
-                        "Single species (fixed + per-unit, outermost)")),
-                HTML(jx("Single species (setup cost, every level)",
-                        "Single species (fixed + per-unit, all levels)")),
-                HTML(jx("Several species at once (first target)",
-                        "Multispecies assemblage (first target)"))),
-              choiceValues = c("main", "f", "g", "m"),
-              selected = "main"),
+                "This replaces &theta;<sub><i>i</i></sub> on the Single ",
+                "species tab, and it does not change costs or budgets.\n",
+                "If you choose <i>All three</i>, that tab solves the design ",
+                "at the posterior mean, the lower bound, and the upper ",
+                "bound.\n",
+                "The multispecies tab takes per-target &theta; and does not ",
+                "propagate uncertainty, so it is not filled from here.")))),
             radioButtons(
               "e_fill_stat",
               HTML(jx("Which value should it send?",
@@ -1469,7 +1244,8 @@ ui <- fluidPage(
                         "All three (mean, lower, and upper)"))),
               choiceValues = c("mean", "median", "lower", "upper", "all"),
               selected = "mean"),
-            actionButton("e_fill", "Fill the other tabs", width = "100%"),
+            actionButton("e_fill", "Fill the Single species tab",
+                         width = "100%"),
             hr(),
             downloadButton("e_download_script", "Download R script")
           ),
@@ -1526,7 +1302,7 @@ server <- function(input, output, session) {
   jg <- function(plain, tech) if (isTRUE(input$jargon)) tech else plain
 
   ## Detection chances sent from the "Estimate detection chances" tab.
-  ## The dynamic level inputs on the single-species tabs read this when they
+  ## The dynamic level inputs on the Single species tab read this when they
   ## render, and an observer near the end of the server fills inputs that
   ## already exist.
   fill_queue <- reactiveVal(NULL)
@@ -1540,7 +1316,7 @@ server <- function(input, output, session) {
   }
 
   ## Mean, lower, and upper detection chances sent with "All three" (a 3 x d
-  ## matrix), shown as three scenarios on the first single-species tab.
+  ## matrix), shown as three scenarios on the Single species tab.
   fill_scen <- reactiveVal(NULL)
   ## Posterior draws of theta (2,000 x d) sent with "All three", used for the
   ## chance that a design reaches a target.
@@ -1551,22 +1327,41 @@ server <- function(input, output, session) {
   ## reporting, level d = innermost), so a user always knows which end is which.
   output$level_inputs <- renderUI({
     d <- input$d
-    defaults_theta <- prefill_theta("main", d)
-    defaults_cost <- default_costs(d)   # outer levels cost more
+    setup <- isTRUE(input$use_setup)
+    ## Keep what the user already typed when the depth or the setup-cost
+    ## switch changes; otherwise use the defaults.
+    keep <- function(prefix, default) {
+      vapply(seq_len(d), function(i) {
+        v <- isolate(input[[paste0(prefix, i)]])
+        if (is.null(v) || length(v) != 1L || is.na(v)) default[i]
+        else as.numeric(v)
+      }, numeric(1))
+    }
+    defaults_theta <- keep("theta_", prefill_theta("main", d))
+    defaults_cost <- keep("cost_", default_costs(d))   # outer levels cost more
+    defaults_fixed <- keep("fixed_", rep(0, d))
+    wd <- if (setup) 4 else 6
     lapply(seq_len(d), function(i) {
+      cols <- list(
+        column(wd, numericInput(
+          paste0("theta_", i),
+          HTML(lab_theta(i)),
+          value = defaults_theta[i], min = 0.001, max = 0.999, step = 0.01)),
+        column(wd, numericInput(
+          paste0("cost_", i),
+          HTML(lab_cost(i)),
+          value = defaults_cost[i], min = 0.0001, step = 1)))
+      if (setup) {
+        cols[[3]] <- column(wd, numericInput(
+          paste0("fixed_", i),
+          HTML(jx(sprintf("One-time setup cost (fixed<sub>%d</sub>)", i),
+                  sprintf("fixed<sub>%d</sub>", i))),
+          value = defaults_fixed[i], min = 0, step = 10))
+      }
       tagList(
         tags$p(tags$b(level_label(i, d)),
                style = "margin-bottom:2px; margin-top:8px;"),
-        fluidRow(
-          column(6, numericInput(
-            paste0("theta_", i),
-            HTML(lab_theta(i)),
-            value = defaults_theta[i], min = 0.001, max = 0.999, step = 0.01)),
-          column(6, numericInput(
-            paste0("cost_", i),
-            HTML(lab_cost(i)),
-            value = defaults_cost[i], min = 0.0001, step = 1))
-        )
+        do.call(fluidRow, cols)
       )
     })
   })
@@ -1584,8 +1379,12 @@ server <- function(input, output, session) {
         if (is.null(v) || length(v) != 1L) NA_real_ else as.numeric(v)
       }, numeric(1))
     }
-    list(theta = pull("theta_"), cost = pull("cost_"))
+    list(theta = pull("theta_"), cost = pull("cost_"),
+         fixed = if (isTRUE(input$use_setup)) pull("fixed_") else rep(0, d))
   })
+
+  ## TRUE when the computed design carries any one-time setup cost.
+  has_setup <- reactive(any(snap()$fixed > 0))
 
   ## Snapshot of the inputs that the current results were computed from. This is
   ## taken only when Calculate is pressed (and once on load), so every output and
@@ -1597,8 +1396,9 @@ server <- function(input, output, session) {
     ## snapshot, so the initial (pre-render) all-NA read does not become the
     ## computed result.
     req(length(iv$theta) == input$d,
-        !any(is.na(iv$theta)), !any(is.na(iv$cost)))
-    list(theta = iv$theta, cost = iv$cost, d = input$d, goal = input$goal,
+        !any(is.na(iv$theta)), !any(is.na(iv$cost)), !any(is.na(iv$fixed)))
+    list(theta = iv$theta, cost = iv$cost, fixed = iv$fixed, d = input$d,
+         goal = input$goal,
          constraint = input$constraint, budget = input$budget,
          P_target = input$P_target, integer = input$integer,
          enumerate = input$enumerate)
@@ -1612,8 +1412,10 @@ server <- function(input, output, session) {
     validate(
       need(all(s$theta > 0 & s$theta < 1),
            "Each detection chance (theta) must be between 0 and 1."),
-      need(all(s$cost > 0), "Each cost must be positive.")
+      need(all(s$cost > 0), "Each cost must be positive."),
+      need(all(s$fixed >= 0), "Each setup cost must be zero or positive.")
     )
+    setup <- any(s$fixed > 0)
     args <- list(theta = s$theta, cost = s$cost, goal = s$goal,
                  integer = s$integer)
     if (s$constraint == "budget") {
@@ -1628,9 +1430,22 @@ server <- function(input, output, session) {
       }
       args$P_target <- s$P_target
     }
+    if (setup) {
+      validate(
+        need(!(s$goal == "count" && any(s$fixed[-1] > 0)), paste0(
+          "With setup costs below level 1, only the goal of finding the ",
+          "target at least once is available. Switch the goal, or set those ",
+          "setup costs to 0.")),
+        need(!isTRUE(s$enumerate), paste0(
+          "Checking every design is not available with setup costs. Untick ",
+          "it, or set the setup costs to 0.")))
+      args$fixed <- s$fixed
+    }
 
     tryCatch({
-      if (isTRUE(s$enumerate) && s$constraint == "budget") {
+      if (setup) {
+        do.call(allocate_fixed_cost, args)
+      } else if (isTRUE(s$enumerate) && s$constraint == "budget") {
         do.call(enumerate_designs,
                 args[c("theta", "cost", "budget", "goal")])
       } else {
@@ -1656,10 +1471,12 @@ server <- function(input, output, session) {
                     jx("What you asked for (optimization problem)", "Optimization problem"),
                     jx("Whole numbers only (integer counts)", "Integer counts"),
                     jx("Checked every design (exhaustive search)", "Exhaustive search"),
-                    jx("Detection chance (&theta;) per level, largest to smallest",
+                    jx("Detection chance (&theta;) per level, outermost to innermost",
                        "&theta; per level (outer&rarr;inner)"),
-                    jx("Cost per unit (<i>c</i>) per level, largest to smallest",
-                       "<i>c</i> per level (outer&rarr;inner)")),
+                    jx("Cost per unit (<i>c</i>) per level, outermost to innermost",
+                       "<i>c</i> per level (outer&rarr;inner)"),
+                    jx("One-time setup cost per level, outermost to innermost",
+                       "fixed cost per level (outer&rarr;inner)")),
       "Value" = c(
         as.character(s$d),
         goal_label(s$goal),
@@ -1667,7 +1484,8 @@ server <- function(input, output, session) {
         yes_no(s$integer),
         yes_no(s$enumerate),
         paste(signif(s$theta, 4), collapse = " / "),
-        paste(signif(s$cost, 4), collapse = " / ")
+        paste(signif(s$cost, 4), collapse = " / "),
+        paste(signif(s$fixed, 4), collapse = " / ")
       ),
       check.names = FALSE
     )
@@ -1683,6 +1501,8 @@ server <- function(input, output, session) {
       !isTRUE(length(cur$theta) == s$d) ||
       !isTRUE(all(cur$theta == s$theta)) ||
       !isTRUE(all(cur$cost == s$cost)) ||
+      !isTRUE(length(cur$fixed) == length(s$fixed)) ||
+      !isTRUE(all(cur$fixed == s$fixed)) ||
       !identical(input$goal, s$goal) ||
       !identical(input$constraint, s$constraint) ||
       !identical(input$integer, s$integer) ||
@@ -1700,6 +1520,26 @@ server <- function(input, output, session) {
 
   headline_base <- reactive({
     des <- design()
+    s <- snap()
+    if (any(s$fixed > 0)) {
+      inner <- any(s$fixed[-1] > 0)
+      if (isTRUE(input$jargon)) {
+        return(sprintf(paste0(
+          "Detection probability: %.4f\nTotal cost: %.4g ",
+          "(fixed %.4g + sampling %.4g)\n%s"),
+          des$P1, des$C, des$fixed_total, des$C - des$fixed_total,
+          if (inner) "Solved by numerical optimization (inner fixed costs)."
+          else "Exact closed form (outermost fixed cost only)."))
+      }
+      return(sprintf(paste0(
+        "Chance of detecting the target: %.4f\n",
+        "Total cost: %.4g (setup %.4g + sampling %.4g)\n%s"),
+        des$P1, des$C, des$fixed_total, des$C - des$fixed_total,
+        if (inner) paste0("Found by searching for the best design, because ",
+                          "setup costs below level 1 change it.")
+        else paste0("Exact: a setup cost at level 1 only reduces the money ",
+                    "left for sampling.")))
+    }
     if (isTRUE(input$jargon)) {
       sprintf(paste0("Detection probability: %.4f\nTotal cost: %.4g\n",
                      "Price of a detection (\u03ba\u2081): %.4g\n",
@@ -1719,6 +1559,16 @@ server <- function(input, output, session) {
   })
 
   output$design_table <- renderTable({
+    if (has_setup()) {
+      des <- design()
+      d <- length(des$theta)
+      out <- data.frame(seq_len(d), des$theta, des$cost, des$fixed, des$n)
+      names(out) <- c("Level", lab_theta(), lab_cost(),
+                      jx("One-time setup cost (fixed<sub>i</sub>)",
+                         "fixed<sub>i</sub> (one-time cost)"),
+                      lab_n())
+      return(with_uncertainty(out, scen_des(), fill_scen(), 2, 5))
+    }
     s <- summary(design())
     ## Relabel columns with Greek symbols and subscripts for display.
     out <- data.frame(s$level, s$theta, s$cost, s$n, s$hazard, s$kappa)
@@ -1728,6 +1578,9 @@ server <- function(input, output, session) {
      sanitize.colnames.function = identity)
 
   output$frontier <- renderPlot({
+    validate(need(!has_setup(), jg(
+      "The budget chart assumes no setup costs, so it is not shown.",
+      "The frontier assumes no fixed costs, so it is not shown.")))
     des <- design()
     kappa1 <- des$kappa1
     ## Smooth continuous frontier, P(B) = 1 - exp(-B / kappa1).
@@ -1807,6 +1660,7 @@ server <- function(input, output, session) {
   ## so this reports exactly the value the curve shows at the cursor.
   output$frontier_readout <- renderText({
     hv <- input$frontier_hover
+    if (has_setup()) return("")
     if (is.null(hv) || is.null(hv$x)) {
       return("Hover over the curve to read a value.")
     }
@@ -1827,6 +1681,11 @@ server <- function(input, output, session) {
   })
 
   output$identity_table <- renderTable({
+    if (has_setup()) {
+      return(data.frame(note = jx(
+        "The balance check assumes no setup costs, so it is not shown.",
+        "The audit assumes no fixed costs, so it is not shown.")))
+    }
     id <- optimality_identity(design())
     if (nrow(id) == 0) {
       return(data.frame(note = "Single-level design: no inner levels to audit."))
@@ -1850,9 +1709,15 @@ server <- function(input, output, session) {
     filename = function() "multidetectr_design.R",
     content = function(file) {
       s <- snap()
-      writeLines(build_script(s$theta, s$cost, s$goal, s$constraint,
-                              s$budget, s$P_target, s$integer,
-                              s$enumerate), file)
+      if (any(s$fixed > 0)) {
+        writeLines(build_fixed_cost_script(s$theta, s$cost, s$fixed, s$goal,
+                                           s$constraint, s$budget,
+                                           s$P_target, s$integer), file)
+      } else {
+        writeLines(build_script(s$theta, s$cost, s$goal, s$constraint,
+                                s$budget, s$P_target, s$integer,
+                                s$enumerate), file)
+      }
     }
   )
 
@@ -1865,7 +1730,7 @@ server <- function(input, output, session) {
     seed_n <- if (!is.null(des) && length(des$n) == d) round(des$n) else rep(1, d)
     lapply(seq_len(d), function(i) {
       end_t <- if (i == 1L) " (outermost)" else if (i == d) " (innermost)" else ""
-      end_p <- if (i == 1L) ", largest unit" else if (i == d) ", smallest unit" else ""
+      end_p <- if (i == 1L) ", outermost unit" else if (i == d) ", innermost unit" else ""
       numericInput(paste0("alt_n_", i),
                    HTML(jx(sprintf("Number to take (<i>n</i><sub>%d</sub>)%s", i, end_p),
                            sprintf("<i>n</i><sub>%d</sub>%s", i, end_t))),
@@ -1885,7 +1750,8 @@ server <- function(input, output, session) {
     ## Detection and cost of the user's design, via the same package internals,
     ## on the same theta/cost the optimum was computed from (the snapshot).
     alt_P <- if (all(alt_n >= 1)) detection_recursion(s$theta, alt_n)$P1 else 0
-    alt_C <- total_cost(s$cost, alt_n)
+    alt_C <- if (any(s$fixed > 0)) total_cost_fixed(s$cost, s$fixed, alt_n)
+             else total_cost(s$cost, alt_n)
     out <- data.frame(
       c(jx("Best design", "Optimum (rule)"), "Your design"),
       c(paste(round(des$n), collapse = " / "),
@@ -1893,7 +1759,7 @@ server <- function(input, output, session) {
       c(des$P1, alt_P),
       c(des$C, alt_C))
     names(out) <- c("Design",
-                    jx("Number to take (largest to smallest)",
+                    jx("Number to take (outermost to innermost)",
                        "Counts <i>n</i> (outer&rarr;inner)"),
                     jx("Chance of detection", "Detection"),
                     "Total cost")
@@ -1902,395 +1768,37 @@ server <- function(input, output, session) {
      sanitize.colnames.function = identity)
 
   ## =================================================================== ##
-  ## Tab 1b: fixed + per-unit cost, OUTERMOST only (closed form)         ##
-  ## =================================================================== ##
-
-  ## Dynamic per-level theta + per-unit cost inputs (the fixed cost is a single
-  ## outermost-level box above the grid, so this stays on the exact closed form).
-  output$f_level_inputs <- renderUI({
-    d <- input$f_d
-    defaults_theta <- prefill_theta("f", d)
-    defaults_cost <- if (d == 3L) c(100, 40, 4) else default_costs(d)
-    lapply(seq_len(d), function(i) {
-      cost_lab <- if (i == 1L)
-        HTML(jx(sprintf("Cost per unit (<i>c</i><sub>%d</sub>)", i),
-                sprintf("<i>c</i><sub>%d</sub> (per-unit / marginal cost)", i)))
-      else
-        HTML(lab_cost(i))
-      tagList(
-        tags$p(tags$b(level_label(i, d)),
-               style = "margin-bottom:2px; margin-top:8px;"),
-        fluidRow(
-          column(6, numericInput(
-            paste0("f_theta_", i),
-            HTML(lab_theta(i)),
-            value = defaults_theta[i], min = 0.001, max = 0.999, step = 0.01)),
-          column(6, numericInput(
-            paste0("f_cost_", i), cost_lab,
-            value = defaults_cost[i], min = 0.0001, step = 1))
-        )
-      )
-    })
+  ## Budget breakdown, shown only when the design carries setup costs.
+  output$breakdown_section <- renderUI({
+    if (!has_setup()) return(NULL)
+    tagList(
+      h4("Budget breakdown"),
+      helpText(HTML(paste0(
+        "This table shows how the budget splits between the setup costs and ",
+        "the sampling that remains.\n",
+        "The setup costs are added up over the whole design."))),
+      tableOutput("breakdown_table"))
   })
-
-  f_inputs <- reactive({
-    d <- input$f_d
-    pull <- function(prefix) {
-      vapply(seq_len(d), function(i) {
-        v <- input[[paste0(prefix, i)]]
-        if (is.null(v) || length(v) != 1L) NA_real_ else as.numeric(v)
-      }, numeric(1))
-    }
-    list(theta = pull("f_theta_"), cost = pull("f_cost_"))
-  })
-
-  f_snap <- eventReactive(input$f_calc, {
-    iv <- f_inputs()
-    req(length(iv$theta) == input$f_d,
-        !any(is.na(iv$theta)), !any(is.na(iv$cost)))
-    list(theta = iv$theta, cost = iv$cost, fixed = input$f_fixed, d = input$f_d,
-         goal = input$f_goal, constraint = input$f_constraint,
-         budget = input$f_budget, P_target = input$f_P_target,
-         integer = input$f_integer)
-  }, ignoreNULL = FALSE)
-
-  f_design <- reactive({
-    s <- f_snap()
-    req(length(s$theta) == s$d, !any(is.na(s$theta)), !any(is.na(s$cost)))
-    validate(
-      need(all(s$theta > 0 & s$theta < 1), "Each detection chance (theta) must be between 0 and 1."),
-      need(all(s$cost > 0), "Each per-unit cost must be positive."),
-      need(!is.na(s$fixed) && s$fixed >= 0, "The fixed cost must be zero or positive.")
-    )
-    ## Outermost-only fixed cost: a single scalar, so allocate_fixed_cost() takes
-    ## the exact closed-form path.
-    args <- list(theta = s$theta, cost = s$cost, fixed = s$fixed,
-                 goal = s$goal, integer = s$integer)
-    if (s$constraint == "budget") {
-      validate(need(!is.na(s$budget) && s$budget > 0, "Budget must be positive."))
-      args$budget <- s$budget
-    } else {
-      if (s$goal == "count") {
-        validate(need(FALSE, paste0(
-          "A required detection probability applies only to the detection ",
-          "goal. Switch the goal, or use a budget.")))
-      }
-      args$P_target <- s$P_target
-    }
-    tryCatch(
-      do.call(allocate_fixed_cost, args),
-      error = function(e)
-        validate(need(FALSE, solve_error_text(e))))
-  })
-
-  output$f_inputs_used <- renderTable({
-    s <- f_snap()
-    req(length(s$theta) == s$d)
-    constraint_txt <- if (s$constraint == "budget")
-      sprintf(jx("Budget = %.4g", "Fixed budget = %.4g"), s$budget, s$budget)
-    else
-      sprintf(jx("Chance of detection needed = %.4g", "Required detection = %.4g"),
-              s$P_target, s$P_target)
-    data.frame(
-      "Setting" = c(jx("Number of levels (depth)", "Levels (depth)"),
-                    jx("One-time setup cost (fixed cost, largest unit)",
-                       "One-time fixed cost (outermost)"),
-                    jx("Success measured as", "Goal"),
-                    jx("What you asked for (optimization problem)", "Optimization problem"),
-                    jx("Whole numbers only (integer counts)", "Integer counts"),
-                    jx("Detection chance (&theta;) per level, largest to smallest",
-                       "&theta; per level (outer&rarr;inner)"),
-                    jx("Cost per unit (<i>c</i>) per level, largest to smallest",
-                       "<i>c</i> per unit (outer&rarr;inner)")),
-      "Value" = c(
-        as.character(s$d),
-        sprintf("%.4g", s$fixed),
-        goal_label(s$goal),
-        constraint_txt,
-        yes_no(s$integer),
-        paste(signif(s$theta, 4), collapse = " / "),
-        paste(signif(s$cost, 4), collapse = " / ")
-      ),
-      check.names = FALSE
-    )
-  }, sanitize.text.function = identity,
-     sanitize.colnames.function = identity)
-
-  output$f_stale_note <- renderUI({
-    s <- f_snap()
-    cur <- tryCatch(f_inputs(), error = function(e) NULL)
-    stale <- is.null(cur) ||
-      !isTRUE(length(cur$theta) == s$d) ||
-      !isTRUE(all(cur$theta == s$theta)) ||
-      !isTRUE(all(cur$cost == s$cost)) ||
-      !isTRUE(isTRUE(all.equal(input$f_fixed, s$fixed))) ||
-      !identical(input$f_goal, s$goal) ||
-      !identical(input$f_constraint, s$constraint) ||
-      !identical(input$f_integer, s$integer) ||
-      !isTRUE(isTRUE(all.equal(input$f_budget, s$budget))) ||
-      !isTRUE(isTRUE(all.equal(input$f_P_target, s$P_target)))
-    if (isTRUE(stale)) {
-      div(style = "color:#b30000; font-size:0.9em; margin-top:6px;",
-          HTML("Inputs have changed. Press <b>Calculate</b> to update the results."))
-    } else {
-      div(style = "color:#0a7d0a; font-size:0.9em; margin-top:6px;",
-          "Results are up to date.")
-    }
-  })
-
-  f_headline_base <- reactive({
-    des <- f_design()
-    if (isTRUE(input$jargon)) {
-      sprintf(paste0("Detection probability: %.4f\nTotal cost: %.4g ",
-                     "(fixed %.4g + sampling %.4g)\n",
-                     "Price of a detection (\u03ba\u2081): %.4g\n",
-                     "Goal: %s | %s counts"),
-              des$P1, des$C, des$fixed_total, des$C - des$fixed_total,
-              des$kappa1, des$goal,
-              if (des$integer) "integer" else "continuous")
-    } else {
-      sprintf(paste0("Chance of detecting the target: %.4f\n",
-                     "Total cost: %.4g (setup %.4g + sampling %.4g)\n",
-                     "Cost per unit of detection strength (\u03ba\u2081): %.4g\n",
-                     "Goal: %s, using %s"),
-              des$P1, des$C, des$fixed_total, des$C - des$fixed_total,
-              des$kappa1,
-              if (des$goal == "detection") "chance of detection"
-              else "number of positive samples",
-              if (des$integer) "whole numbers" else "any amounts")
-    }
-  })
-
-  output$f_design_table <- renderTable({
-    des <- f_design()
-    d <- length(des$theta)
-    out <- data.frame(seq_len(d), des$theta, des$cost, des$n)
-    names(out) <- c("Level", lab_theta(), lab_cost(), lab_n())
-    with_uncertainty(out, f_scen_des(), fill_scen(), 2, 4)
-  }, digits = 4, sanitize.text.function = identity,
-     sanitize.colnames.function = identity)
-
-  output$f_breakdown_table <- renderTable({
-    des <- f_design()
-    sampling <- des$C - des$fixed_total
+  output$breakdown_table <- renderTable({
+    des <- design()
+    req(has_setup())
     rows <- data.frame(
-      "Item"   = c(jx("One-time setup cost (fixed cost, largest unit)",
-                      "One-time fixed cost (outermost)"),
-                   jx("Cost of the units you take (per-unit cost)",
-                      "Per-unit sampling cost"),
-                   "Total cost"),
-      "Amount" = c(des$fixed_total, sampling, des$C),
-      check.names = FALSE
-    )
+      "Item" = c(jx("Total one-time setup cost (fixed cost)",
+                    "Total one-time fixed cost"),
+                 jx("Cost of the units you take (per-unit cost)",
+                    "Per-unit sampling cost"),
+                 "Total cost"),
+      "Amount" = c(des$fixed_total, des$C - des$fixed_total, des$C),
+      check.names = FALSE)
     if (!is.null(des$budget_effective)) {
-      rows <- rbind(
-        rows,
-        data.frame("Item" = jx("Money left for sampling after the setup cost",
-                               "Budget left for sampling (after fixed cost)"),
-                   "Amount" = des$budget_effective, check.names = FALSE))
+      rows <- rbind(rows, data.frame(
+        "Item" = jx("Money left for sampling after the level-1 setup cost",
+                    "Budget left for sampling (after outermost fixed cost)"),
+        "Amount" = des$budget_effective, check.names = FALSE))
     }
     rows
   }, digits = 4, sanitize.text.function = identity,
      sanitize.colnames.function = identity)
-
-  output$f_download_script <- downloadHandler(
-    filename = function() "multidetectr_fixed_outer.R",
-    content = function(file) {
-      s <- f_snap()
-      writeLines(build_fixed_cost_script(s$theta, s$cost, s$fixed, s$goal,
-                                         s$constraint, s$budget, s$P_target,
-                                         s$integer), file)
-    }
-  )
-
-  ## =================================================================== ##
-  ## Tab 1c: fixed + per-unit cost, ALL levels (numerical)               ##
-  ## =================================================================== ##
-
-  ## Dynamic per-level inputs: detectability, per-unit cost, and a one-time
-  ## fixed cost, one row of three per level.
-  output$g_level_inputs <- renderUI({
-    d <- input$g_d
-    defaults_theta <- prefill_theta("g", d)
-    defaults_cost <- if (d == 3L) c(100, 40, 4) else default_costs(d)
-    defaults_fixed <- if (d == 3L) c(500, 50, 0) else c(500, rep(0, d - 1))
-    lapply(seq_len(d), function(i) {
-      tagList(
-        tags$p(tags$b(level_label(i, d)),
-               style = "margin-bottom:2px; margin-top:8px;"),
-        fluidRow(
-          column(4, numericInput(
-            paste0("g_theta_", i),
-            HTML(jx(sprintf("Detection chance (&theta;<sub>%d</sub>)", i),
-                    sprintf("&theta;<sub>%d</sub>", i))),
-            value = defaults_theta[i], min = 0.001, max = 0.999, step = 0.01)),
-          column(4, numericInput(
-            paste0("g_cost_", i),
-            HTML(jx(sprintf("Cost per unit (<i>c</i><sub>%d</sub>)", i),
-                    sprintf("<i>c</i><sub>%d</sub> (per unit)", i))),
-            value = defaults_cost[i], min = 0.0001, step = 1)),
-          column(4, numericInput(
-            paste0("g_fixed_", i),
-            HTML(jx(sprintf("One-time setup cost (fixed<sub>%d</sub>)", i),
-                    sprintf("fixed<sub>%d</sub>", i))),
-            value = defaults_fixed[i], min = 0, step = 10))
-        )
-      )
-    })
-  })
-
-  g_inputs <- reactive({
-    d <- input$g_d
-    pull <- function(prefix) {
-      vapply(seq_len(d), function(i) {
-        v <- input[[paste0(prefix, i)]]
-        if (is.null(v) || length(v) != 1L) NA_real_ else as.numeric(v)
-      }, numeric(1))
-    }
-    list(theta = pull("g_theta_"), cost = pull("g_cost_"),
-         fixed = pull("g_fixed_"))
-  })
-
-  g_snap <- eventReactive(input$g_calc, {
-    iv <- g_inputs()
-    req(length(iv$theta) == input$g_d,
-        !any(is.na(iv$theta)), !any(is.na(iv$cost)), !any(is.na(iv$fixed)))
-    list(theta = iv$theta, cost = iv$cost, fixed = iv$fixed, d = input$g_d,
-         constraint = input$g_constraint, budget = input$g_budget,
-         P_target = input$g_P_target, integer = input$g_integer)
-  }, ignoreNULL = FALSE)
-
-  g_design <- reactive({
-    s <- g_snap()
-    req(length(s$theta) == s$d, !any(is.na(s$theta)), !any(is.na(s$cost)),
-        !any(is.na(s$fixed)))
-    validate(
-      need(all(s$theta > 0 & s$theta < 1), "Each detection chance (theta) must be between 0 and 1."),
-      need(all(s$cost > 0), "Each per-unit cost must be positive."),
-      need(all(s$fixed >= 0), "Each fixed cost must be zero or positive.")
-    )
-    ## Detection goal throughout (the count goal is not available with inner
-    ## fixed costs). A full per-level fixed vector drives the numerical path.
-    args <- list(theta = s$theta, cost = s$cost, fixed = s$fixed,
-                 goal = "detection", integer = s$integer)
-    if (s$constraint == "budget") {
-      validate(need(!is.na(s$budget) && s$budget > 0, "Budget must be positive."))
-      args$budget <- s$budget
-    } else {
-      args$P_target <- s$P_target
-    }
-    tryCatch(
-      do.call(allocate_fixed_cost, args),
-      error = function(e)
-        validate(need(FALSE, solve_error_text(e))))
-  })
-
-  output$g_inputs_used <- renderTable({
-    s <- g_snap()
-    req(length(s$theta) == s$d)
-    constraint_txt <- if (s$constraint == "budget")
-      sprintf(jx("Budget = %.4g", "Fixed budget = %.4g"), s$budget, s$budget)
-    else
-      sprintf(jx("Chance of detection needed = %.4g", "Required detection = %.4g"),
-              s$P_target, s$P_target)
-    data.frame(
-      "Setting" = c(jx("Number of levels (depth)", "Levels (depth)"),
-                    jx("Success measured as", "Goal"),
-                    jx("What you asked for (optimization problem)", "Optimization problem"),
-                    jx("Whole numbers only (integer counts)", "Integer counts"),
-                    jx("Detection chance (&theta;) per level, largest to smallest",
-                       "&theta; per level (outer&rarr;inner)"),
-                    jx("Cost per unit (<i>c</i>) per level, largest to smallest",
-                       "<i>c</i> per unit (outer&rarr;inner)"),
-                    jx("One-time setup cost (fixed) per level, largest to smallest",
-                       "fixed cost per level (outer&rarr;inner)")),
-      "Value" = c(
-        as.character(s$d),
-        goal_label("detection"),
-        constraint_txt,
-        yes_no(s$integer),
-        paste(signif(s$theta, 4), collapse = " / "),
-        paste(signif(s$cost, 4), collapse = " / "),
-        paste(signif(s$fixed, 4), collapse = " / ")
-      ),
-      check.names = FALSE
-    )
-  }, sanitize.text.function = identity,
-     sanitize.colnames.function = identity)
-
-  output$g_stale_note <- renderUI({
-    s <- g_snap()
-    cur <- tryCatch(g_inputs(), error = function(e) NULL)
-    stale <- is.null(cur) ||
-      !isTRUE(length(cur$theta) == s$d) ||
-      !isTRUE(all(cur$theta == s$theta)) ||
-      !isTRUE(all(cur$cost == s$cost)) ||
-      !isTRUE(length(cur$fixed) == length(s$fixed)) ||
-      !isTRUE(all(cur$fixed == s$fixed)) ||
-      !identical(input$g_constraint, s$constraint) ||
-      !identical(input$g_integer, s$integer) ||
-      !isTRUE(isTRUE(all.equal(input$g_budget, s$budget))) ||
-      !isTRUE(isTRUE(all.equal(input$g_P_target, s$P_target)))
-    if (isTRUE(stale)) {
-      div(style = "color:#b30000; font-size:0.9em; margin-top:6px;",
-          HTML("Inputs have changed. Press <b>Calculate</b> to update the results."))
-    } else {
-      div(style = "color:#0a7d0a; font-size:0.9em; margin-top:6px;",
-          "Results are up to date.")
-    }
-  })
-
-  g_headline_base <- reactive({
-    des <- g_design()
-    if (isTRUE(input$jargon)) {
-      sprintf(paste0("Detection probability: %.4f\nTotal cost: %.4g ",
-                     "(fixed %.4g + sampling %.4g)\n",
-                     "Solved by numerical optimization (inner fixed costs)."),
-              des$P1, des$C, des$fixed_total, des$C - des$fixed_total)
-    } else {
-      sprintf(paste0("Chance of detecting the target: %.4f\n",
-                     "Total cost: %.4g (setup %.4g + sampling %.4g)\n",
-                     "Found by searching for the best design, because setup ",
-                     "costs inside the survey change it."),
-              des$P1, des$C, des$fixed_total, des$C - des$fixed_total)
-    }
-  })
-
-  output$g_design_table <- renderTable({
-    des <- g_design()
-    d <- length(des$theta)
-    out <- data.frame(seq_len(d), des$theta, des$cost, des$fixed, des$n)
-    names(out) <- c("Level", lab_theta(), lab_cost(),
-                    jx("One-time setup cost (fixed<sub>i</sub>)", "fixed<sub>i</sub> (one-time cost)"),
-                    lab_n())
-    with_uncertainty(out, g_scen_des(), fill_scen(), 2, 5)
-  }, digits = 4, sanitize.text.function = identity,
-     sanitize.colnames.function = identity)
-
-  output$g_breakdown_table <- renderTable({
-    des <- g_design()
-    sampling <- des$C - des$fixed_total
-    data.frame(
-      "Item"   = c(jx("Total one-time setup cost (fixed cost)",
-                      "Total one-time fixed cost"),
-                   jx("Cost of the units you take (per-unit cost)",
-                      "Per-unit sampling cost"),
-                   "Total cost"),
-      "Amount" = c(des$fixed_total, sampling, des$C),
-      check.names = FALSE
-    )
-  }, digits = 4, sanitize.text.function = identity,
-     sanitize.colnames.function = identity)
-
-  output$g_download_script <- downloadHandler(
-    filename = function() "multidetectr_fixed_all_levels.R",
-    content = function(file) {
-      s <- g_snap()
-      writeLines(build_fixed_cost_script(s$theta, s$cost, s$fixed, "detection",
-                                         s$constraint, s$budget, s$P_target,
-                                         s$integer), file)
-    }
-  )
 
   ## =================================================================== ##
   ## Tab 2: multispecies assemblage                                      ##
@@ -2305,6 +1813,7 @@ server <- function(input, output, session) {
   ## (Re)build default tables when the depth or target-count sliders change,
   ## preserving overlapping values where possible.
   observeEvent(list(input$m_d, input$m_targets), {
+    req(input$m_d, input$m_targets)   # sliders not yet rendered
     d <- input$m_d
     nt <- input$m_targets
     old <- m_theta()
@@ -2350,7 +1859,7 @@ server <- function(input, output, session) {
     dlev <- ncol(st$theta)
     theta_hdr <- vapply(seq_len(dlev), function(i) {
       end_t <- if (i == 1L) " (outermost)" else if (i == dlev) " (innermost)" else ""
-      end_p <- if (i == 1L) ", largest unit" else if (i == dlev) ", smallest unit" else ""
+      end_p <- if (i == 1L) ", outermost unit" else if (i == dlev) ", innermost unit" else ""
       jx(paste0("Detection chance (&theta;<sub>", i, "</sub>)", end_p),
          paste0("&theta;<sub>", i, "</sub>", end_t))
     }, character(1))
@@ -2386,7 +1895,7 @@ server <- function(input, output, session) {
     dlev <- length(cst)
     colnames(df) <- vapply(seq_along(cst), function(i) {
       end_t <- if (i == 1L) " (outermost)" else if (i == dlev) " (innermost)" else ""
-      end_p <- if (i == 1L) ", largest unit" else if (i == dlev) ", smallest unit" else ""
+      end_p <- if (i == 1L) ", outermost unit" else if (i == dlev) ", innermost unit" else ""
       jx(paste0("Cost per unit (<i>c</i><sub>", i, "</sub>)", end_p),
          paste0("<i>c</i><sub>", i, "</sub>", end_t))
     }, character(1))
@@ -2488,7 +1997,7 @@ server <- function(input, output, session) {
     tdf <- do.call(rbind, rows)
     ## Append shared-cost and budget rows.
     foot <- data.frame(
-      "Target"  = c(jx("shared cost per unit (<i>c</i>), largest to smallest",
+      "Target"  = c(jx("shared cost per unit (<i>c</i>), outermost to innermost",
                        "shared cost <i>c</i> (outer&rarr;inner)"), "budget"),
       "&theta; (outer&rarr;inner)" = c(paste(signif(cst, 4), collapse = " / "),
                                        ""),
@@ -2497,7 +2006,7 @@ server <- function(input, output, session) {
     )
     out <- rbind(tdf, foot)
     names(out) <- c("Target",
-                    jx("Detection chance (&theta;) per level, largest to smallest",
+                    jx("Detection chance (&theta;) per level, outermost to innermost",
                        "&theta; (outer&rarr;inner)"),
                     "Weight")
     out
@@ -2640,6 +2149,7 @@ server <- function(input, output, session) {
 
   ## (Re)build defaults when the target/branch counts change, keeping overlap.
   observeEvent(list(input$b_targets, input$b_branches), {
+    req(input$b_targets, input$b_branches)   # sliders not yet rendered
     nt <- input$b_targets
     nk <- input$b_branches
     oldp <- b_prob()
@@ -2935,6 +2445,15 @@ server <- function(input, output, session) {
     j <- info$col   # 0 = level label, 1 = successes, 2 = trials
     if (j %in% c(1, 2) && info$row <= nrow(cts) && !is.na(val) && val >= 0) {
       if (j == 1) cts$successes[info$row] <- val else cts$trials[info$row] <- val
+      if (cts$successes[info$row] > cts$trials[info$row]) {
+        showNotification(paste0(
+          "Successes cannot be more than trials. Level ", info$row, " has ",
+          signif(cts$successes[info$row], 4), " successes in ",
+          signif(cts$trials[info$row], 4), " trials, so the edit was not ",
+          "kept."), type = "warning", duration = 8)
+        e_tick(e_tick() + 1)
+        return()
+      }
       e_counts(cts)
     } else {
       showNotification("Enter a number that is zero or larger.",
@@ -2987,9 +2506,9 @@ server <- function(input, output, session) {
       if (d == 1L) {
         jg("Level 1 (the only level)", "Level 1 (the only level)")
       } else if (i == 1L) {
-        jg("Level 1 (largest unit)", "Level 1 (outermost)")
+        jg("Level 1 (outermost unit)", "Level 1 (outermost)")
       } else if (i == d) {
-        jg(sprintf("Level %d (smallest unit)", i),
+        jg(sprintf("Level %d (innermost unit)", i),
            sprintf("Level %d (innermost)", i))
       } else {
         sprintf("Level %d", i)
@@ -3003,32 +2522,33 @@ server <- function(input, output, session) {
     260 * ceiling(max(1, d) / 3)
   })
 
-  ## ---- Uncertainty on the three single-species tabs --------------------
-  ## Solve the mean, lower, and upper scenarios for one tab. `kind` is "main"
-  ## (allocate), "f" (outermost fixed cost), or "g" (every-level fixed cost).
-  ## Returns a named list of three designs, or NULL when the scenarios are off,
-  ## were not sent, do not match the depth, or cannot be solved.
-  scen_solve <- function(s, kind, on) {
+  ## ---- Uncertainty on the Single species tab ---------------------------
+  ## Best design for one theta vector, with or without setup costs, or NULL
+  ## if it cannot be solved.
+  solve_one <- function(s, theta) {
+    setup <- any(s$fixed > 0)
+    if (s$goal == "count" && s$constraint != "budget") return(NULL)
+    if (setup && s$goal == "count" && any(s$fixed[-1] > 0)) return(NULL)
+    args <- list(theta = theta, cost = s$cost, goal = s$goal,
+                 integer = isTRUE(s$integer))
+    if (s$constraint == "budget") args$budget <- s$budget
+    else args$P_target <- s$P_target
+    if (setup) args$fixed <- s$fixed
+    fn <- if (setup) allocate_fixed_cost else allocate
+    tryCatch(suppressWarnings(do.call(fn, args)), error = function(e) NULL)
+  }
+  ## Solve the mean, lower, and upper scenarios. Returns a named list of three
+  ## designs, or NULL when the scenarios are off, were not sent, do not match
+  ## the depth, or cannot be solved.
+  scen_solve <- function(s, on) {
     sc <- fill_scen()
     if (!isTRUE(on) || is.null(sc) || ncol(sc) != s$d) return(NULL)
-    goal <- if (kind == "g") "detection" else s$goal
-    if (goal == "count" && s$constraint != "budget") return(NULL)
     res <- lapply(c(mean = "mean", lower = "lower", upper = "upper"),
-                  function(k) {
-      args <- list(theta = sc[k, ], cost = s$cost, goal = goal,
-                   integer = isTRUE(s$integer))
-      if (s$constraint == "budget") args$budget <- s$budget
-      else args$P_target <- s$P_target
-      if (kind != "main") args$fixed <- s$fixed
-      fn <- if (kind == "main") allocate else allocate_fixed_cost
-      tryCatch(suppressWarnings(do.call(fn, args)), error = function(e) NULL)
-    })
+                  function(k) solve_one(s, sc[k, ]))
     if (any(vapply(res, is.null, logical(1)))) return(NULL)
     res
   }
-  scen_des   <- reactive(scen_solve(snap(),   "main", input$show_uncert))
-  f_scen_des <- reactive(scen_solve(f_snap(), "f",    input$f_show_uncert))
-  g_scen_des <- reactive(scen_solve(g_snap(), "g",    input$g_show_uncert))
+  scen_des <- reactive(scen_solve(snap(), input$show_uncert))
 
   ## Add the detection-chance range and the low and high counts to a design
   ## table. `theta_col` and `n_col` are the positions of the theta and n columns.
@@ -3070,44 +2590,8 @@ server <- function(input, output, session) {
   }
   output$headline   <- renderText(paste0(headline_base(),
                                          scen_headline(scen_des())))
-  output$f_headline <- renderText(paste0(f_headline_base(),
-                                         scen_headline(f_scen_des())))
-  output$g_headline <- renderText(paste0(g_headline_base(),
-                                         scen_headline(g_scen_des())))
 
-  ## Section under the design table on the two fixed-cost tabs.
-  scen_section_ui <- function(on, des, table_id) {
-    if (!isTRUE(on)) return(NULL)
-    ttl <- h4(HTML(jx("What if the detection chances are off? (three scenarios)",
-                      "Sensitivity to &theta;: mean, lower, and upper")))
-    if (is.null(fill_scen())) {
-      return(tagList(ttl, helpText(HTML(jx(
-        paste0("No low and high estimates yet.\n",
-               "Go to the Estimate detection chances tab, press Calculate, ",
-               "choose <i>All three</i>, and press <i>Fill the other ",
-               "tabs</i>."),
-        paste0("No lower and upper values yet.\n",
-               "On the Estimate detection chances tab, press Calculate, ",
-               "choose <i>All three</i>, and press <i>Fill the other ",
-               "tabs</i>."))))))
-    }
-    if (is.null(des)) {
-      return(tagList(ttl, helpText(HTML(paste0(
-        "The three scenarios could not be solved here.\n",
-        "Check that the number of levels matches the Estimate tab and that ",
-        "the budget buys at least one unit at level 1.")))))
-    }
-    tagList(ttl, helpText(HTML(jx(
-      paste0("Each row is the best design if the detection chances equal the ",
-             "average, the low end, or the high end of the 95% range.\n",
-             "Setting every level to its low end at once is more extreme ",
-             "than a 95% range on the result."),
-      paste0("Each row solves the design at the posterior mean, the lower ",
-             "bound, or the upper bound of each &theta;.\n",
-             "Setting every level to its bound at once is more extreme than ",
-             "a 95% interval on the result.")))),
-      tableOutput(table_id))
-  }
+  ## Summary of the three scenario designs (used with setup costs).
   scen_summary <- function(des, sc) {
     out <- data.frame(
       Scenario = c(jx("Average (mean)", "Posterior mean"),
@@ -3129,45 +2613,14 @@ server <- function(input, output, session) {
                     jx("Total cost", "Total cost"))
     out
   }
-  output$f_scen_section <- renderUI(
-    scen_section_ui(input$f_show_uncert, f_scen_des(), "f_scen_table"))
-  output$g_scen_section <- renderUI(
-    scen_section_ui(input$g_show_uncert, g_scen_des(), "g_scen_table"))
-  output$f_scen_table <- renderTable({
-    des <- f_scen_des(); req(des)
-    scen_summary(des, fill_scen())
-  }, sanitize.text.function = identity, sanitize.colnames.function = identity,
-     align = "lllrr")
-  output$g_scen_table <- renderTable({
-    des <- g_scen_des(); req(des)
-    scen_summary(des, fill_scen())
-  }, sanitize.text.function = identity, sanitize.colnames.function = identity,
-     align = "lllrr")
 
   ## ---- More uncertainty views on the single-species tabs -------------
   ## Risk lines, chance of reaching a target, a one-level-at-a-time chart,
   ## and per-level intervals.
   unc_tabs <- list(
     main = list(pre = "", on = "show_uncert", des = function() design(),
-                snap = function() snap()),
-    f = list(pre = "f_", on = "f_show_uncert", des = function() f_design(),
-             snap = function() f_snap()),
-    g = list(pre = "g_", on = "g_show_uncert", des = function() g_design(),
-             snap = function() g_snap()))
+                snap = function() snap()))
 
-  ## Best design for one theta vector on one tab, or NULL if it cannot be
-  ## solved.
-  solve_one <- function(s, kind, theta) {
-    goal <- if (kind == "g") "detection" else s$goal
-    if (goal == "count" && s$constraint != "budget") return(NULL)
-    args <- list(theta = theta, cost = s$cost, goal = goal,
-                 integer = isTRUE(s$integer))
-    if (s$constraint == "budget") args$budget <- s$budget
-    else args$P_target <- s$P_target
-    if (kind != "main") args$fixed <- s$fixed
-    fn <- if (kind == "main") allocate else allocate_fixed_cost
-    tryCatch(suppressWarnings(do.call(fn, args)), error = function(e) NULL)
-  }
 
   ## Detection probability of design `n` for every row of `draws`
   ## (equations (1) and (2), vectorized over the rows).
@@ -3267,14 +2720,14 @@ server <- function(input, output, session) {
       sc <- fill_scen()
       req(sc, ncol(sc) == s$d)
       d <- s$d
-      base_des <- solve_one(s, kind, sc["mean", ])
+      base_des <- solve_one(s, sc["mean", ])
       req(base_des)
       base <- base_des$P1
       tor <- t(vapply(seq_len(d), function(i) {
         vapply(c("lower", "upper"), function(k) {
           th <- sc["mean", ]
           th[i] <- sc[k, i]
-          x <- solve_one(s, kind, th)
+          x <- solve_one(s, th)
           if (is.null(x)) NA_real_ else x$P1
         }, numeric(1))
       }, numeric(2)))
@@ -3323,7 +2776,7 @@ server <- function(input, output, session) {
     })
   })
 
-  ## Three scenarios on the first single-species tab (Option A).
+  ## Three scenarios on the Single species tab (Option A).
   output$scen_section <- renderUI({
     if (!isTRUE(input$show_uncert)) return(NULL)
     if (is.null(fill_scen())) {
@@ -3334,11 +2787,13 @@ server <- function(input, output, session) {
           paste0(
             "No low and high estimates yet.\n",
             "Go to the Estimate detection chances tab, press Calculate, ",
-            "choose <i>All three</i>, and press <i>Fill the other tabs</i>."),
+            "choose <i>All three</i>, and press <i>Fill the Single species ",
+            "tab</i>."),
           paste0(
             "No lower and upper values yet.\n",
             "On the Estimate detection chances tab, press Calculate, choose ",
-            "<i>All three</i>, and press <i>Fill the other tabs</i>."))))))
+            "<i>All three</i>, and press <i>Fill the Single species ",
+            "tab</i>."))))))
     }
     tagList(
       h4(HTML(jx("What if the detection chances are off? (three scenarios)",
@@ -3379,6 +2834,18 @@ server <- function(input, output, session) {
       s$d, ". Send them again from the Estimate tab.")))
     validate(need(!(s$goal == "count" && s$constraint != "budget"),
                   "Use a budget with the count goal."))
+    if (any(s$fixed > 0)) {
+      des <- scen_des()
+      validate(need(des, paste0(
+        "The three scenarios could not be solved here. Check that the ",
+        "budget buys at least one unit at level 1.")))
+      out <- scen_summary(des, sc)
+      out[[jx("Detection of the average design",
+              "Detection of the mean design")]] <- sprintf("%.3f", vapply(
+        c("mean", "lower", "upper"),
+        function(k) p_draws(matrix(sc[k, ], 1), des$mean$n), numeric(1)))
+      return(out)
+    }
     est_df <- data.frame(mean = sc["mean", ], lower = sc["lower", ],
                          upper = sc["upper", ])
     res <- tryCatch(
@@ -3424,61 +2891,40 @@ server <- function(input, output, session) {
     }
   )
 
-  ## Send the estimates to the other tabs.
+  ## Send the estimates to the Single species tab (the only tab that takes
+  ## them; the multispecies tab needs per-target values and has no
+  ## uncertainty).
   observeEvent(input$e_fill, {
     est <- tryCatch(e_est(), error = function(e) NULL)
-    tabs <- input$e_fill_tabs
     if (is.null(est)) {
       showNotification(paste0("Press Calculate first, and fix any message ",
                               "under the table."),
                        type = "warning", duration = 8)
       return()
     }
-    if (length(tabs) == 0L) {
-      showNotification("Choose at least one tab to fill.",
-                       type = "warning", duration = 8)
-      return()
-    }
-    stat <- if (identical(input$e_fill_stat, "all")) "mean" else input$e_fill_stat
-    if (identical(input$e_fill_stat, "all") &&
-          !any(c("main", "f", "g") %in% tabs)) {
-      showNotification(paste0("The three scenarios appear on the single ",
-                              "species tabs. Tick at least one of them, ",
-                              "or choose one value."),
-                       type = "warning", duration = 8)
-      return()
-    }
+    is_all <- identical(input$e_fill_stat, "all")
+    stat <- if (is_all) "mean" else input$e_fill_stat
     clamp <- function(v) round(pmin(pmax(v, 0.001), 0.999), 3)
     vals <- clamp(est[[stat]])
     d <- length(vals)
-    if (any(c("main", "f", "g") %in% tabs)) {
-      is_all <- identical(input$e_fill_stat, "all")
-      fill_scen(if (is_all) {
-        rbind(mean = clamp(est$mean), lower = clamp(est$lower),
-              upper = clamp(est$upper))
-      } else NULL)
-      fill_draws(if (is_all) {
-        dr <- vapply(seq_len(nrow(est)), function(i) {
-          stats::rbeta(2000, est$alpha[i], est$beta[i])
-        }, numeric(2000))
-        matrix(pmin(pmax(dr, 1e-6), 1 - 1e-6), ncol = nrow(est))
-      } else NULL)
-      ## Off by default; on once the three values have been sent.
-      for (tb in intersect(c("main", "f", "g"), tabs)) {
-        updateCheckboxInput(
-          session, c(main = "show_uncert", f = "f_show_uncert",
-                     g = "g_show_uncert")[[tb]], value = is_all)
-      }
-    }
-    if ("main" %in% tabs) updateSliderInput(session, "d", value = d)
-    if ("f" %in% tabs) updateSliderInput(session, "f_d", value = d)
-    if ("g" %in% tabs) updateSliderInput(session, "g_d", value = d)
-    if ("m" %in% tabs) updateSliderInput(session, "m_d", value = d)
-    fill_queue(list(theta = vals, tabs = tabs))
+    fill_scen(if (is_all) {
+      rbind(mean = clamp(est$mean), lower = clamp(est$lower),
+            upper = clamp(est$upper))
+    } else NULL)
+    fill_draws(if (is_all) {
+      dr <- vapply(seq_len(nrow(est)), function(i) {
+        stats::rbeta(2000, est$alpha[i], est$beta[i])
+      }, numeric(2000))
+      matrix(pmin(pmax(dr, 1e-6), 1 - 1e-6), ncol = nrow(est))
+    } else NULL)
+    ## Off by default; on once the three values have been sent.
+    updateCheckboxInput(session, "show_uncert", value = is_all)
+    updateSliderInput(session, "d", value = d)
+    fill_queue(list(theta = vals, tabs = "main"))
     showNotification(
       paste0("Sent ", d, " detection chance", if (d == 1L) "" else "s",
-             " to the tabs you chose. Press Calculate on each tab to ",
-             "use them."),
+             " to the Single species tab. Press Calculate there to use ",
+             "them."),
       type = "message", duration = 8)
   })
 
@@ -3489,8 +2935,7 @@ server <- function(input, output, session) {
     req(q)
     d <- length(q$theta)
     done <- character(0)
-    dyn <- list(main = c("d", "theta_"), f = c("f_d", "f_theta_"),
-                g = c("g_d", "g_theta_"))
+    dyn <- list(main = c("d", "theta_"))
     for (tab in intersect(q$tabs, names(dyn))) {
       ids <- paste0(dyn[[tab]][2], seq_len(d))
       ready <- identical(as.integer(input[[dyn[[tab]][1]]]), as.integer(d)) &&
@@ -3500,15 +2945,6 @@ server <- function(input, output, session) {
           updateNumericInput(session, ids[i], value = q$theta[i])
         }
         done <- c(done, tab)
-      }
-    }
-    if ("m" %in% q$tabs) {
-      st <- m_theta()
-      if (!is.null(st) && ncol(st$theta) == d &&
-            identical(as.integer(input$m_d), as.integer(d))) {
-        st$theta[1, ] <- q$theta
-        m_theta(st)
-        done <- c(done, "m")
       }
     }
     if (length(done)) {
@@ -3536,8 +2972,8 @@ solve_error_text <- function(e) {
 ## Level names for tables: plain wording, then the technical wording.
 level_names <- function(d) {
   vapply(seq_len(d), function(i) {
-    p <- if (d == 1L) "" else if (i == 1L) ", largest unit" else
-      if (i == d) ", smallest unit" else ""
+    p <- if (d == 1L) "" else if (i == 1L) ", outermost unit" else
+      if (i == d) ", innermost unit" else ""
     t <- if (d == 1L) "" else if (i == 1L) " (outermost)" else
       if (i == d) " (innermost)" else ""
     jx(paste0("Level ", i, p), paste0("Level ", i, t))
@@ -3566,7 +3002,7 @@ build_estimate_script <- function(successes, trials) {
     "# Reproducible script generated by the multiDetectR Shiny app (rough Beta estimate).",
     "library(multiDetectR)",
     "",
-    "# Counts at each level, from the largest unit (level 1) to the smallest.",
+    "# Counts at each level, from the outermost unit (level 1) to the innermost.",
     paste0("successes <- c(", paste(signif(successes, 6), collapse = ", "), ")"),
     paste0("trials    <- c(", paste(signif(trials, 6), collapse = ", "), ")"),
     "",
