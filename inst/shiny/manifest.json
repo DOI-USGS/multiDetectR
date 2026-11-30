@@ -822,18 +822,18 @@
         "RemoteHost": "api.github.com",
         "RemoteRepo": "multiDetectR",
         "RemoteUsername": "DOI-USGS",
-        "RemotePkgRef": "DOI-USGS/multiDetectR@9030d0f79d120556c4a2df1ee3cc2a6a2f64350a",
-        "RemoteRef": "9030d0f79d120556c4a2df1ee3cc2a6a2f64350a",
-        "RemoteSha": "9030d0f79d120556c4a2df1ee3cc2a6a2f64350a",
+        "RemotePkgRef": "DOI-USGS/multiDetectR@286276e27e0ed88a4ee29a18ae19521618878943",
+        "RemoteRef": "286276e27e0ed88a4ee29a18ae19521618878943",
+        "RemoteSha": "286276e27e0ed88a4ee29a18ae19521618878943",
         "GithubRepo": "multiDetectR",
         "GithubUsername": "DOI-USGS",
-        "GithubRef": "9030d0f79d120556c4a2df1ee3cc2a6a2f64350a",
-        "GithubSHA1": "9030d0f79d120556c4a2df1ee3cc2a6a2f64350a",
+        "GithubRef": "286276e27e0ed88a4ee29a18ae19521618878943",
+        "GithubSHA1": "286276e27e0ed88a4ee29a18ae19521618878943",
         "NeedsCompilation": "no",
-        "Packaged": "2026-11-30 19:49:52 UTC; rerickson",
+        "Packaged": "2026-11-30 19:55:20 UTC; rerickson",
         "Author": "Richard A. Erickson [aut, cre] (ORCID:\n    <https://orcid.org/0000-0003-4649-482X>),\n  Danelle M. Larson [aut] (ORCID:\n    <https://orcid.org/0000-0001-6349-6267>),\n  Kevin D. Lafferty [aut] (ORCID:\n    <https://orcid.org/0000-0001-7583-4593>)",
         "Maintainer": "Richard A. Erickson <rerickson@usgs.gov>",
-        "Built": "R 4.6.2; ; 2026-11-30 19:49:52 UTC; unix"
+        "Built": "R 4.6.2; ; 2026-11-30 19:55:21 UTC; unix"
       }
     },
     "otel": {
