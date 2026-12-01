@@ -1,0 +1,16 @@
+"scenario","label","price_per_replicate","efficiency","budget","X","N","K","cost","richness","n_taxa"
+"A","Pooled, fully effective",5,1,1500,4,1,10,1500,47.7,78
+"A","Pooled, fully effective",5,1,3000,6,2,11,2960,65.4,78
+"A","Pooled, fully effective",5,1,6000,13,2,12,5960,75,78
+"D","Pooled, half as effective",5,0.5,1500,2,2,20,1500,44.6,78
+"D","Pooled, half as effective",5,0.5,3000,5,2,20,3000,62,78
+"D","Pooled, half as effective",5,0.5,6000,11,2,20,6000,73.3,78
+"E","Pooled, one-tenth as effective",5,0.1,1500,2,2,20,1500,34,78
+"E","Pooled, one-tenth as effective",5,0.1,3000,5,2,20,3000,50.1,78
+"E","Pooled, one-tenth as effective",5,0.1,6000,10,2,25,6000,64.5,78
+"C","Independent, contract rate",25,1,1500,2,2,4,1500,37.3,78
+"C","Independent, contract rate",25,1,3000,5,2,4,3000,54,78
+"C","Independent, contract rate",25,1,6000,10,2,5,6000,68.3,78
+"B","Independent, list price",70,1,1500,2,1,4,1460,28.2,78
+"B","Independent, list price",70,1,3000,4,1,6,2980,43.6,78
+"B","Independent, list price",70,1,6000,10,1,5,6000,58.3,78
