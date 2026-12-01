@@ -513,7 +513,7 @@ ui <- fluidPage(
       ),
       p(HTML(paste0(
         "<b>Reference:</b> Lafferty KD, Larson DM, Spear SF, Schulte N, Coombs ",
-        "JA, DeHaan P, Hayer C-A, Maloy AP, Erickson RA. An exact rule ",
+        "JA, Hayer C-A, Maloy AP, Erickson RA. An exact rule ",
         "allocates detection effort across nested survey levels at any depth: ",
         "an R package and eDNA examples. <i>Methods in Ecology and Evolution</i> ",
         "(in preparation).\n",
