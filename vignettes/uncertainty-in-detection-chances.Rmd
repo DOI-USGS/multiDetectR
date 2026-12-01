@@ -26,10 +26,12 @@ Option B is slower and gives a fuller answer.
 `estimate_theta()` turns counts of successes and trials into a Beta posterior for each level.
 Here is the three-level lake example from the Shiny app.
 At level 1, three of ten sites were positive.
-At level 2, six of 15 bottles were positive.
-At level 3, three of six replicates from one bottle were positive.
+At level 2, two of the five bottles from one positive site were positive.
+At level 3, three of six replicates from one positive bottle were positive.
+The example uses one unit at each inner level, not the counts pooled over every positive unit, so its intervals are wider.
+Pooling is reasonable only when the units at the level above are alike; the app's Estimate tab explains the trade-off.
 ```{r estimate}
-est <- estimate_theta(successes = c(3, 6, 3), trials = c(10, 15, 6))
+est <- estimate_theta(successes = c(3, 2, 3), trials = c(10, 5, 6))
 est
 ```
 These counts use a Beta(1, 1) prior and leave out imperfect detection.
@@ -79,7 +81,7 @@ The left panel compares the two detection probabilities.
 The gap between them is the detection lost by designing for the mean when the true chances differ.
 The right panel shows how much the best count at each level moves.
 In this example, the two detection probabilities have nearly the same average, so designing for the mean loses little.
-The larger uncertainty is in the detection probability itself, which has a 95% interval from about 0.73 to 1.
+The larger uncertainty is in the detection probability itself, which has a 95% interval from about 0.68 to 1.
 
 ### Choosing between the options
 
@@ -100,6 +102,7 @@ The larger uncertainty is in the detection probability itself, which has a 95% i
 
 ## Using the results
 
-The Shiny app, in the "Estimate detection chances" tab, sends the detection chances to the other tabs.
-Choosing all three values there fills the single-species tab and shows Option A.
+The Shiny app, in the "Estimate detection chances" tab, sends the detection chances to the Single species tab.
+Choosing all three values there shows Option A on that tab.
+The Several targets tab does not take these estimates and does not show uncertainty.
 For Option B, copy the counts into `estimate_theta()` and call `allocate_uncertain()` in R, as above.

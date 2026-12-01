@@ -271,6 +271,37 @@ ui <- fluidPage(
           "above.\n",
           "The set of <i>n</i><sub><i>i</i></sub> is the recommended ",
           "sampling design.")))),
+      h4(HTML(jx("Detection strength", "Detection hazard (nats)"))),
+      p(HTML(jx(
+        paste0(
+          "The tool also reports a <b>detection strength</b> for each ",
+          "level.\n",
+          "Detection strength is a score for how much a unit helps you find ",
+          "the target.\n",
+          "It is calculated from the chance of detection, <i>P</i>, as ",
+          "&minus;log(1 &minus; <i>P</i>).\n",
+          "Unlike chances, strengths add up.\n",
+          "For example, two units that each have a strength of 0.5 have a ",
+          "strength of 1 together.\n",
+          "A strength of 1 is a 63% chance of detection, a strength of 3 is ",
+          "95%, and a strength of 4.6 is 99%.\n",
+          "The design table shows the strength one unit gives at each level, ",
+          "and the <b>cost per unit of detection strength</b>, which is ",
+          "the price of one point of strength.\n",
+          "A lower price is better."),
+        paste0(
+          "The tool also reports the detection hazard ",
+          "<i>h</i><sub><i>i</i></sub> = &minus;log(1 &minus; ",
+          "&theta;<sub><i>i</i></sub><i>P</i><sub><i>i</i>+1</sub>) that ",
+          "one level-<i>i</i> unit delivers, in nats.\n",
+          "Hazards of independent units add, so <i>n</i> units deliver ",
+          "<i>n</i><sub><i>i</i></sub><i>h</i><sub><i>i</i></sub> nats, and ",
+          "<i>P</i> = 1 &minus; exp(&minus;nats).\n",
+          "Thus, 1 nat is 63% detection, 3.0 nats is 95%, and 4.6 nats is ",
+          "99%.\n",
+          "The price of a detection, &kappa;<sub><i>i</i></sub>, is the ",
+          "full cost of a level-<i>i</i> unit divided by its hazard (cost ",
+          "per nat).")))),
       h4("What the tool assumes"),
       tags$ul(
         tags$li(HTML(jx(
@@ -1123,24 +1154,35 @@ ui <- fluidPage(
               "sites, for 15 bottles.\n",
               "At each site, two bottles tested positive, for six positive ",
               "bottles.\n",
-              "That is six successes in 15 trials.\n",
-              "As a different assumption, you could use three successes in ",
-              "five trials, which reflects only one site.\n",
-              "Multi-level models, such as occupancy models, allow the formal ",
-              "quantification of this nesting."))),
+              "The example uses one site: two successes in five trials."))),
             tags$li(HTML(paste0(
               "<b>Level 3 (lab replicates).</b>\n",
               "You ran six lab replicates on each of the six positive ",
               "bottles.\n",
-              "Lab replicates are less interchangeable than bottles, so the ",
-              "default uses one bottle.\n",
-              "Three of its six replicates were positive.\n",
-              "That is three successes in six trials.\n",
-              "As a different assumption, you could pool all six bottles, ",
-              "for 18 successes in 36 trials.\n",
-              "Multi-level models, such as occupancy models, allow the formal ",
-              "quantification of this nesting.")))
+              "The example uses one bottle, and three of its six replicates ",
+              "were positive.\n",
+              "That is three successes in six trials.")))
           ),
+          p(HTML(paste0(
+            "<b>One unit or all of them?</b>\n",
+            "At levels 2 and 3, you could instead pool the counts from every ",
+            "positive unit at the level above: six successes in 15 trials ",
+            "for bottles, and 18 successes in 36 trials for replicates, if ",
+            "each bottle had three positive replicates.\n",
+            "Pooling gives about the same average but a narrower 95% ",
+            "range, because it uses more trials.\n",
+            "That narrower range is right only if the units at the level ",
+            "above are alike.\n",
+            "If some sites hold more eDNA than others, bottles from the same ",
+            "site are not independent, and the pooled range is too narrow.\n",
+            "Using one unit gives a wider range, which is the safer choice ",
+            "when you are not sure, but it leaves out data.\n",
+            "To check, compare the counts unit by unit: similar counts, such ",
+            "as two of five at every site, support pooling, and very ",
+            "different counts do not.\n",
+            "A multi-level model, such as an occupancy model, accounts for ",
+            "this nesting and for imperfect detection more robustly than ",
+            "either choice."))),
           tableOutput("est_example"),
           p(HTML(paste0(
             "To try these numbers, press <i>Load the lake example</i> on ",
@@ -2403,7 +2445,9 @@ server <- function(input, output, session) {
   ## Tab 4: estimate detection chances (rough Beta calculator)           ##
   ## =================================================================== ##
 
-  lake_example <- data.frame(successes = c(3, 6, 3), trials = c(10, 15, 6))
+  ## One positive unit at each inner level (not pooled), for wider intervals;
+  ## see the Overview's worked example.
+  lake_example <- data.frame(successes = c(3, 2, 3), trials = c(10, 5, 6))
 
   ## Worked example in the Overview, computed with the same function.
   output$est_example <- renderTable({
