@@ -31,6 +31,14 @@ list(
              replicate_designs(read_reference_estimates(reference_file))),
   tar_target(port_check, check_port(reference_designs)),
 
+  ## Continuous-grid validation of the closed-form rule (Results), on the v8
+  ## fit and on the earlier parameter set Kevin used (memo of 31 August).
+  tar_target(grid_v8, grid_check(occ_medians)),
+  tar_target(grid_earlier, grid_check(read_reference_estimates(reference_file))),
+  tar_target(grid_summary, rbind(grid_check_summary(grid_v8, "v8 (78 taxa)"),
+                                 grid_check_summary(grid_earlier,
+                                                    "earlier fit (62 taxa)"))),
+
   tar_target(pool_rows, pool_dilution(inputs)),
   tar_target(pool_summary, pool_dilution_summary(pool_rows)),
 
@@ -41,6 +49,8 @@ list(
     replicate_designs = designs,
     replicate_designs_reference = reference_designs,
     port_check = port_check,
+    grid_check_v8 = grid_v8,
+    grid_check_summary = grid_summary,
     pool_dilution_rows = pool_rows,
     pool_dilution_bins = pool_summary$bins,
     pool_dilution_summary = pool_summary$summary)), format = "file")

@@ -44,7 +44,7 @@ local({
                  "GRIDTAG", "RULEVER", "HOPDIR", "BUDGET_AWARE", "TRIGGER",
                  "GRID", "LEFTOVER", "VG", "PC_EVENT", "V6RULE", "SKIP_REFCACHE",
                  "CHECK_DIR", "TEST_B", "SCREEN", "CI_LABEL", "NCORE",
-                 "TURNOVER_DEFS_ONLY", "GRIDDIR")
+                 "TURNOVER_DEFS_ONLY", "GRIDDIR", "RULE_A")
   Sys.unsetenv(leak_vars)
 })
 
@@ -414,5 +414,34 @@ list(
   # them by content, or pass the date, rather than expecting a name match.
   tar_target(handoff_visits, run_step("32_rule_visits_handoff.R",
                               produces = character(0),
-                              needs = t_bands))
+                              needs = t_bands)),
+
+  # ===== Extract-fraction sensitivity (2026-12-02, Kevin's answer 3) =====
+  # The designs use a = 0.03 (3 uL of a 100 uL eluate, the later Nanopore
+  # runs). This lane refits the template at a = 0.01 (the 1.0 uL template of
+  # the earlier runs), reruns the grid and the rule there, and compares the
+  # rule designs. It writes only *_a0.01 files and a separate cost subdir, so
+  # the a = 0.03 outputs above are untouched. The template refit is the slow
+  # step (about 2.6 h for the a = 0.03 template on v8).
+  tar_target(template_a001, run_step("23_template_fit.R",
+                              env = c(RULE_A = "0.01"),
+                              produces = c(o("fits_template_a0.01.rds"),
+                                           o("t_template_summary_a0.01.csv")),
+                              needs = fit)),
+  tar_target(t_designs_a001, run_step("03_designs.R",
+                              env = c(FITS = "fits_template_a0.01.rds", A = "0.01",
+                                      COSTTAG = "hours_2026-10-11_template_a0.01"),
+                              produces = o("costs_hours_2026-10-11_template_a0.01",
+                                           "t_pc_best_by_budget_disc_a0.01.csv"),
+                              needs = template_a001)),
+  tar_target(t_rule_a001, run_step("25_rule_designs.R",
+                              env = c(FITS = "fits_template_a0.01.rds", RULE_A = "0.01",
+                                      COSTTAG = "hours_2026-10-11_template_a0.01"),
+                              produces = o("costs_hours_2026-10-11_template_a0.01",
+                                           "t_rule_designs_template_a0.01_v2.csv"),
+                              needs = t_designs_a001)),
+  tar_target(t_a_sens, run_step("33_a_sensitivity.R",
+                              env = c(COSTTAG = ""),
+                              produces = o("t_a_sensitivity_rule.csv"),
+                              needs = list(t_rule, t_rule_a001)))
 )

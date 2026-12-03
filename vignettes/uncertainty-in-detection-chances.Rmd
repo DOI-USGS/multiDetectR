@@ -37,6 +37,22 @@ est
 These counts use a Beta(1, 1) prior and leave out imperfect detection.
 Occupancy models are the formal way to handle that, and this vignette starts after that step.
 
+### A better estimate for the replicate level
+
+The replicate count above uses only bottles that tested positive, so it is too high: a bottle that held the target but whose replicates all missed it is left out.
+`estimate_p_truncated()` corrects for that with a zero-truncated binomial model.
+Enter, for each positive bottle, the replicates that detected the target and the replicates run.
+Leave out the bottles with no detection, because a bottle with no detection cannot show whether the target was absent or every replicate missed it.
+```{r truncated}
+p3 <- estimate_p_truncated(successes = c(3, 2, 4, 1, 3, 2),
+                           trials = rep(6, 6))
+p3
+```
+The corrected estimate is lower than the naive one, total successes over total trials, and the two converge as the number of replicates per bottle grows.
+Use at least five positive bottles.
+If every positive bottle has exactly one success, the counts cannot estimate the chance, and the function warns instead.
+The Shiny app has the same calculator on the "Estimate detection chances" tab, and it can send the estimate to one level of the Single species tab.
+
 ## Option A: three scenarios
 
 `allocate_scenarios()` solves the allocation problem with the mean, the lower bound, and the upper bound of each detection chance.

@@ -11,7 +11,8 @@
 #   (4) j-of-n check on the single-reaction runs under the final fit (compare 18).
 # Writes fits_template.rds (FITDIR; names as fits.rds) for 03 (env FITS), and t_template_* tables.
 source("common.R"); source("model.R")
-OUT <- FITDIR; B <- readRDS(paste0(FITDIR, "build.rds")); fits <- readRDS(paste0(FITDIR, "fits.rds")); a <- 0.03; PI <- 300; IT <- 1500; ITF <- 3000
+OUT <- FITDIR; B <- readRDS(paste0(FITDIR, "build.rds")); fits <- readRDS(paste0(FITDIR, "fits.rds")); a <- as.numeric(Sys.getenv("RULE_A", "0.03")); ASFX <- if (a == 0.03) "" else paste0("_a", a);  # RULE_A: sensitivity run at another extract fraction (2026-12-02)
+ PI <- 300; IT <- 1500; ITF <- 3000
 KAP <- c(Inf, 8, 4, 2, 1, 0.5, 0.25, 0.1)          # alpha (gamma shape); Inf = no heterogeneity
 TWO <- expand.grid(w_low = c(0.3, 0.5, 0.7), rho = c(0.02, 0.1, 0.3))
 KC <- c(.125, .25, .5, 1, 2); CG <- c(.125, .25, .5, 1, 2, 4, 8)
@@ -63,6 +64,6 @@ for (m in MARKERS) { f0 <- fits[[paste(m, a)]]; L <- B$L[B$L$marker == m, ]; pr 
       mutate(observed = coalesce(observed, 0L))
     jchk[[paste(m, bt)]] <- G %>% summarise(marker = m, batch = bt, alpha = kf, pairs = sum(observed), obs_j1 = sum(observed[j == 1]), exp_j1 = sum(expected[j == 1]),
       obs_jn = sum(observed[j == n]), exp_jn = sum(expected[j == n])) } }
-fp <- paste0(FITDIR, "fits_template.rds"); if (file.exists(fp)) stop("exists: ", fp); saveRDS(out, fp)
-wcsv(bind_rows(prof), "t_template_profile"); wcsv(bind_rows(summ), "t_template_summary"); wcsv(bind_rows(runm), "t_template_run_multipliers"); wcsv(bind_rows(jchk), "t_template_j_check")
+fp <- paste0(FITDIR, "fits_template", ASFX, ".rds"); if (file.exists(fp)) stop("exists: ", fp); saveRDS(out, fp)
+wcsv(bind_rows(prof), paste0("t_template_profile", ASFX)); wcsv(bind_rows(summ), paste0("t_template_summary", ASFX)); wcsv(bind_rows(runm), paste0("t_template_run_multipliers", ASFX)); wcsv(bind_rows(jchk), paste0("t_template_j_check", ASFX))
 print(bind_rows(summ)); print(bind_rows(jchk)); print(bind_rows(prof) %>% group_by(marker, step, data) %>% mutate(dll = ll - max(ll)) %>% as.data.frame())
