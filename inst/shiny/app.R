@@ -502,14 +502,19 @@ ui <- fluidPage(
             "Use this tab when you do not know your detection chances.\n",
             "Enter counts of successes and trials for each level to get a ",
             "rough estimate and a 95% range for each chance.\n",
-            "You can then send the estimates to the Single species tab."),
+            "You can then send the estimates to the Single species tab.\n",
+            "A second calculator estimates the replicate detection chance ",
+            "from positive units only, correcting for the units with no ",
+            "detection."),
           paste0(
             "<b>Estimating &theta; (rough Beta calculator).</b>\n",
             "Enter successes and trials at each level to get the posterior ",
             "mean, median, and 95% credible interval from a Beta(1, 1) ",
             "prior.\n",
             "The estimates can be sent to the Single species tab, and they ",
-            "do not account for imperfect detection."))))
+            "do not account for imperfect detection.\n",
+            "A zero-truncated calculator estimates the per-replicate ",
+            "<i>p</i> from positive parents only."))))
       ),
       p(HTML(paste0(
         "<b>Reference:</b> Lafferty KD, Larson DM, Spear SF, Schulte N, Coombs ",
@@ -1193,7 +1198,9 @@ ui <- fluidPage(
             "the species, which makes the site estimate too low.\n",
             "Also, the replicate estimate counts only bottles that tested ",
             "positive, which makes it too high.\n",
-            "An occupancy model corrects for both problems."))),
+            "An occupancy model corrects for both problems.\n",
+            "The <i>Replicate calculator</i> tab corrects the second one for ",
+            "the innermost level."))),
           p(tags$b("References")),
           p(HTML(paste0(
             "Dorazio RM, Erickson RA (2018) ednaoccupancy: an R package ",
@@ -1322,6 +1329,93 @@ ui <- fluidPage(
                 "A wide density means the counts carry little information, ",
                 "so more trials are needed.")))),
             plotOutput("e_plot", height = "auto")
+          )
+        )
+      ),
+
+      ## ---- inner tab 3: zero-truncated calculator (Kevin, 2026-12-02) ----
+      tabPanel(
+        HTML(jx("Replicate calculator (zero-truncated)",
+                "Zero-truncated estimate of <i>p</i>")),
+        value = "Zero-truncated calculator",
+        br(),
+        sidebarLayout(
+          sidebarPanel(
+            width = 4,
+            helpText(HTML(jx(
+              paste0(
+                "Use this calculator when you have replicate counts from ",
+                "units where the target was found, for example positive ",
+                "water samples and their lab replicates.\n",
+                "Enter one row for each positive unit: the replicates that ",
+                "detected the target (successes) and the replicates you ran ",
+                "(trials).\n",
+                "Leave out units with no detection.\n",
+                "A unit with no detection cannot tell you whether the target ",
+                "was absent or every replicate missed it, and the calculator ",
+                "corrects for leaving those units out.\n",
+                "Thus, it gives a better estimate of the replicate detection ",
+                "chance than dividing successes by trials, which is too high ",
+                "when only positive units are counted.\n",
+                "Use at least five positive units."),
+              paste0(
+                "This is a zero-truncated binomial estimate of the ",
+                "per-replicate detection probability <i>p</i>.\n",
+                "Enter, for each parent unit with at least one detection, ",
+                "the positive replicates <i>k</i> and the replicates run ",
+                "<i>n</i>; trials may differ among parents.\n",
+                "Parents with no detection are omitted, and the truncation ",
+                "term &minus;log(1 &minus; (1 &minus; <i>p</i>)<sup><i>n</i>",
+                "</sup>) accounts for them.\n",
+                "The estimate maximizes the one-parameter likelihood, and the ",
+                "interval is the 95% profile-likelihood interval.\n",
+                "It shrinks toward the naive <i>k</i>/<i>n</i> as <i>n</i> ",
+                "grows.\n",
+                "At least five positive parents are recommended.")))),
+            sliderInput("z_n",
+                        HTML(jx("Number of positive units",
+                                "Number of positive parents")),
+                        min = 1L, max = 30L, value = 6L, step = 1L),
+            helpText(HTML(paste0(
+              "Double-click a cell in the table to edit it.\n",
+              "Counts must be whole numbers, and each positive unit needs at ",
+              "least one success."))),
+            actionButton("z_example", "Load the example",
+                         class = "btn-default", width = "100%"),
+            tags$br(), tags$br(),
+            actionButton("z_calc", "Calculate", class = "btn-primary",
+                         width = "100%"),
+            uiOutput("z_stale_note"),
+            hr(),
+            h5(HTML(jx("Send this estimate to the Single species tab",
+                       "Send the estimate to the Single species tab"))),
+            numericInput("z_level",
+                         HTML(jx("Level it estimates (usually the innermost)",
+                                 "Level <i>i</i> it estimates")),
+                         value = 3, min = 1, max = max_levels, step = 1),
+            helpText(HTML(jx(
+              paste0(
+                "This replaces the detection chance at that one level only.\n",
+                "Other levels, costs, and budgets stay as they are, and the ",
+                "Single species tab must already have at least that many ",
+                "levels."),
+              paste0(
+                "This replaces &theta;<sub><i>i</i></sub> at that level ",
+                "only; the other inputs are unchanged.")))),
+            actionButton("z_fill", "Fill the Single species tab",
+                         width = "100%")
+          ),
+          mainPanel(
+            width = 8,
+            h4("Positive units (editable)"),
+            DT::DTOutput("z_table"),
+            tags$br(),
+            h4("Results"),
+            helpText(HTML(paste0(
+              "The results below used the counts you had when you last ",
+              "pressed <b>Calculate</b>."))),
+            tableOutput("z_results"),
+            uiOutput("z_notes")
           )
         )
       )
@@ -2942,6 +3036,152 @@ server <- function(input, output, session) {
       writeLines(build_estimate_script(cts$successes, cts$trials), file)
     }
   )
+
+  ## ---- Zero-truncated replicate calculator ------------------------------
+  ## One row per positive parent unit: replicates that detected the target
+  ## (successes) and replicates run (trials). See estimate_p_truncated().
+  z_example <- data.frame(successes = c(3, 2, 4, 1, 3, 2), trials = rep(6, 6))
+  z_counts <- reactiveVal(z_example)
+  z_tick <- reactiveVal(0)
+
+  ## Keep existing rows when the number of units changes; new rows start at
+  ## one success in six trials.
+  observeEvent(input$z_n, {
+    req(input$z_n)
+    n <- input$z_n
+    old <- z_counts()
+    new <- data.frame(successes = rep(1, n), trials = rep(6, n))
+    keep <- seq_len(min(nrow(old), n))
+    new$successes[keep] <- old$successes[keep]
+    new$trials[keep] <- old$trials[keep]
+    z_counts(new)
+  }, ignoreInit = TRUE)
+
+  observeEvent(input$z_example, {
+    z_counts(z_example)
+    updateSliderInput(session, "z_n", value = nrow(z_example))
+  })
+
+  output$z_table <- DT::renderDT({
+    z_tick()
+    cts <- z_counts()
+    req(cts)
+    df <- data.frame(paste("Unit", seq_len(nrow(cts))), cts$successes,
+                     cts$trials)
+    colnames(df) <- c(jx("Positive unit", "Parent"),
+                      jx("Successes", "Positive replicates (<i>k</i>)"),
+                      jx("Trials", "Replicates run (<i>n</i>)"))
+    DT::datatable(df, rownames = FALSE, escape = FALSE,
+                  editable = list(target = "cell",
+                                  disable = list(columns = 0)),
+                  options = list(dom = "t", paging = FALSE, ordering = FALSE))
+  }, server = TRUE)
+
+  observeEvent(input$z_table_cell_edit, {
+    info <- input$z_table_cell_edit
+    cts <- z_counts()
+    val <- suppressWarnings(as.numeric(info$value))
+    j <- info$col   # 0 = unit label, 1 = successes, 2 = trials
+    ok <- j %in% c(1, 2) && info$row <= nrow(cts) && !is.na(val) &&
+      val == round(val) && val >= 1
+    if (!ok) {
+      showNotification("Enter a whole number of at least 1.",
+                       type = "warning", duration = 6)
+      z_tick(z_tick() + 1)
+      return()
+    }
+    if (j == 1) cts$successes[info$row] <- val else cts$trials[info$row] <- val
+    if (cts$successes[info$row] > cts$trials[info$row]) {
+      showNotification(paste0(
+        "Successes cannot be more than trials. Unit ", info$row, " has ",
+        cts$successes[info$row], " successes in ", cts$trials[info$row],
+        " trials, so the edit was not kept."), type = "warning", duration = 8)
+      z_tick(z_tick() + 1)
+      return()
+    }
+    z_counts(cts)
+  })
+
+  z_snap <- eventReactive(input$z_calc, {
+    list(counts = z_counts())
+  }, ignoreNULL = FALSE)
+
+  z_est <- reactive({
+    cts <- z_snap()$counts
+    tryCatch(estimate_p_truncated(cts$successes, cts$trials),
+             error = function(e) validate(need(FALSE, conditionMessage(e))))
+  })
+
+  output$z_stale_note <- renderUI({
+    s <- z_snap()
+    if (!isTRUE(all.equal(z_counts(), s$counts, check.attributes = FALSE))) {
+      div(style = "color:#b30000; font-size:0.9em; margin-top:6px;",
+          HTML("Inputs have changed. Press <b>Calculate</b> to update the results."))
+    } else {
+      div(style = "color:#0a7d0a; font-size:0.9em; margin-top:6px;",
+          "Results are up to date.")
+    }
+  })
+
+  output$z_results <- renderTable({
+    est <- z_est()
+    out <- data.frame(
+      c(jx("Replicate detection chance (corrected)",
+           "Zero-truncated estimate of <i>p</i>"),
+        jx("95% range", "95% profile-likelihood interval"),
+        jx("Successes divided by trials (too high)",
+           "Naive estimate (&Sigma;<i>k</i> / &Sigma;<i>n</i>)"),
+        jx("Positive units used", "Positive parents")),
+      c(sprintf("%.3f", est$estimate),
+        sprintf("%.3f to %.3f", est$lower, est$upper),
+        sprintf("%.3f", est$naive),
+        as.character(est$n_parents)),
+      check.names = FALSE)
+    names(out) <- c("", jx("Value", "Value"))
+    out
+  }, sanitize.text.function = identity, sanitize.colnames.function = identity,
+     align = "lr")
+
+  output$z_notes <- renderUI({
+    est <- z_est()
+    if (!length(est$warnings)) return(NULL)
+    div(style = "color:#b30000; margin-top:6px;",
+        lapply(est$warnings, function(w) p(w)))
+  })
+
+  ## Send the estimate to one level of the Single species tab.
+  observeEvent(input$z_fill, {
+    est <- tryCatch(z_est(), error = function(e) NULL)
+    lv <- input$z_level
+    if (is.null(est)) {
+      showNotification("Press Calculate first, and fix any message.",
+                       type = "warning", duration = 8)
+      return()
+    }
+    if (est$boundary != "none") {
+      showNotification(paste0("The estimate is at its limit (0 or 1), so it ",
+                              "was not sent. See the note under the results."),
+                       type = "warning", duration = 8)
+      return()
+    }
+    if (is.null(lv) || is.na(lv) || lv < 1 || lv != round(lv) ||
+          is.null(input$d) || lv > input$d) {
+      showNotification(paste0("Choose a level between 1 and the number of ",
+                              "levels on the Single species tab (now ",
+                              input$d, ")."),
+                       type = "warning", duration = 8)
+      return()
+    }
+    updateNumericInput(session, paste0("theta_", lv),
+                       value = round(min(max(est$estimate, 0.001), 0.999), 3))
+    ## A single value replaces any low and high scenarios sent earlier.
+    fill_scen(NULL)
+    fill_draws(NULL)
+    updateCheckboxInput(session, "show_uncert", value = FALSE)
+    showNotification(sprintf(paste0(
+      "Sent %.3f to level %d of the Single species tab. Press Calculate ",
+      "there to use it."), est$estimate, lv), type = "message", duration = 8)
+  })
 
   ## Send the estimates to the Single species tab (the only tab that takes
   ## them; the multispecies tab needs per-target values and has no

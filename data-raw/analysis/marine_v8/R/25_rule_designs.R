@@ -21,7 +21,7 @@
 # Check: the grid optimum from 03 on the same fit (env FITS / COSTTAG as for 03). Env FITS (default fits.rds), GRIDTAG (03 output folder tag);
 # RULEVER (default "_v2") is appended to the output names.
 source("common.R"); source("model.R")
-FN <- Sys.getenv("FITS", "fits.rds"); fits <- readRDS(paste0(FITDIR, FN)); C <- read_costs(); a <- 0.03
+FN <- Sys.getenv("FITS", "fits.rds"); fits <- readRDS(paste0(FITDIR, FN)); C <- read_costs(); a <- as.numeric(Sys.getenv("RULE_A", "0.03"))   # RULE_A: sensitivity run (2026-12-02)
 SFX <- if (FN == "fits.rds") "" else paste0("_", sub("^fits_(.*)\\.rds$", "\\1", FN))
 GRIDDIR <- if (nzchar(Sys.getenv("GRIDTAG"))) paste0(FITDIR, "costs_", Sys.getenv("GRIDTAG"), "/") else OUT
 BUDGETS <- c(500, 750, 1000, 1500, 2000, 3000, 4000, 5000, 7500, 10000); SITES3 <- c("GP", "CJ", "JB"); KMAX <- 60; CAP <- 33

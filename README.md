@@ -107,6 +107,13 @@ See `vignette("multiDetectR")` for a walkthrough.
 | `enumerate_designs()` | exact integer optimum | Supplement S2 |
 | `optimality_identity()` | audit a design (A = B) | Supplement S1.8 |
 | `allocate_branches()` | concentrate vs spread | Supplement S1.5 |
+| `allocate_assemblage()` | one design for several targets | Methods |
+| `allocate_fixed_cost()`, `total_cost_fixed()`, `unit_cost_full_fixed()` | one-time setup costs at any level | Methods |
+| `estimate_theta()` | rough Beta estimate of each detection chance from counts | Implementation |
+| `estimate_p_truncated()` | zero-truncated estimate of the replicate detection chance from positive units | Implementation |
+| `allocate_scenarios()`, `allocate_uncertain()` | carry detection-chance uncertainty into the design | Implementation |
+| `detection_from_budget()`, `cost_for_target()` | read the budget-detection frontier | eqs 10-11 |
+| `run_app()` | launch the Shiny app | Implementation |
 
 ## Repository organization
 
@@ -124,7 +131,9 @@ In addition to the R package source files, the main level of the repository cont
 
 The reproducible analyses that feed the manuscript, the vignettes, and the Shiny app live under `data-raw/analysis/`, each as a `targets` workflow with its own README:
 
-- `marine_r12c/` — the marine optimization example (the mixture-model fits, the one-pass allocation rule, the rule-vs-grid validation, and the location curves) on release r12c of the Point Conception data.
+- `marine_v8/` — the marine optimization example (the mixture-model fits, the one-pass allocation rule, the rule-vs-grid validation, the location curves, and an extract-fraction sensitivity check) on analysis release v8 of the Point Conception data, which the manuscript uses.
+- `marine_r12c/` — the same workflow on the earlier release r12c, kept for comparison.
+- `replicate_cost/` — the marine replicate-pricing analysis: three-level `occStan` fits to the May 2024 12S experiment, the best designs under five ways of pricing and pooling replicates, a pool dilution check, and the continuous-grid validation of the closed-form rule.
 - `marine/` — the marine cost-and-richness analysis (the Bayesian power-law richness model and the Pareto front) from the precomputed design table.
 - `carp/` — the freshwater (Burns Harbor) example: two-level `occStan` occupancy fits, species accumulation, and turnover.
 
