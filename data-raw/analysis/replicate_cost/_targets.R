@@ -41,6 +41,8 @@ list(
 
   tar_target(pool_rows, pool_dilution(inputs)),
   tar_target(pool_summary, pool_dilution_summary(pool_rows)),
+  ## Kevin's pooled-efficiency projection (pool_dilution_test.py, part 2).
+  tar_target(pool_proj, pool_projection(inputs, pool_rows)),
 
   tar_target(outputs, write_outputs(list(
     occupancy_fit = occ_fit,
@@ -53,5 +55,6 @@ list(
     grid_check_summary = grid_summary,
     pool_dilution_rows = pool_rows,
     pool_dilution_bins = pool_summary$bins,
-    pool_dilution_summary = pool_summary$summary)), format = "file")
+    pool_dilution_summary = pool_summary$summary,
+    pool_projection = pool_proj)), format = "file")
 )
