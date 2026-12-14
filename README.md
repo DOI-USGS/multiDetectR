@@ -131,10 +131,10 @@ In addition to the R package source files, the main level of the repository cont
 
 The reproducible analyses that feed the manuscript, the vignettes, and the Shiny app live under `data-raw/analysis/`, each as a `targets` workflow with its own README:
 
-- `marine_v8/` — the marine optimization example (the mixture-model fits, the one-pass allocation rule, the rule-vs-grid validation, the location curves, and an extract-fraction sensitivity check) on analysis release v8 of the Point Conception data, which the manuscript uses.
-- `marine_r12c/` — the same workflow on the earlier release r12c, kept for comparison.
-- `replicate_cost/` — the marine replicate-pricing analysis: three-level `occStan` fits to the May 2024 12S experiment, the best designs under five ways of pricing and pooling replicates, a pool dilution check, and the continuous-grid validation of the closed-form rule.
-- `marine/` — the marine cost-and-richness analysis (the Bayesian power-law richness model and the Pareto front) from the precomputed design table.
+- `marine_optimization/` — the marine optimization example (the mixture-model fits, the one-pass allocation rule, the rule-vs-grid validation, the location curves, and an extract-fraction sensitivity check) on analysis release v8 of the Point Conception data, which the manuscript uses.
+- `marine_pareto/` — the marine cost-and-richness analysis (the Bayesian power-law richness model and the Pareto front) from the precomputed design table.
+- `replicate_cost/` — the marine replicate-pricing analysis: three-level `occStan` fits to the May 2024 12S experiment, the best designs under five ways of pricing and pooling replicates, the pool dilution check and projection, and the continuous-grid validation of the closed-form rule.
+- `marine_r12c/` — the optimization workflow on the earlier release r12c, kept for comparison.
 - `carp/` — the freshwater (Burns Harbor) example: two-level `occStan` occupancy fits, species accumulation, and turnover.
 
 That directory is excluded from the built package by `.Rbuildignore`, so the installable package stands alone.

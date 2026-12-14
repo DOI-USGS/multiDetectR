@@ -28,7 +28,7 @@ release_dir <- Sys.getenv(
   unset = file.path(dirname(here::here()), "data-release")
 )
 data_dir <- file.path(release_dir, "input", "marine")
-r_dir <- here::here("data-raw", "analysis", "marine", "R")
+r_dir <- here::here("data-raw", "analysis", "marine_pareto", "R")
 
 richness_path <- file.path(data_dir, "Lafferty_Pareto_Front_data.csv")
 

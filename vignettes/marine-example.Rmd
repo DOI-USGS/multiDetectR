@@ -20,7 +20,7 @@ This vignette applies the allocation rule to a real three-level marine
 environmental DNA (eDNA) survey at Point Conception, California.
 The heavy work, fitting occupancy models to each species and building the
 cost and Pareto analyses, is done by the reproducible `targets` pipeline in
-`data-raw/analysis/marine/` of this package, which draws on the Point Conception
+`data-raw/analysis/marine_pareto/` of this package, which draws on the Point Conception
 data release (Altstatt et al. 2026) and the laboratory methods of
 Schulte et al. (2026).
 Here we take the pipeline's fitted per-level detectabilities and show how
@@ -138,5 +138,5 @@ costs, the closed-form rule produced a sampling design that concentrates effort
 in the inexpensive molecular replicates, matching the design that the numerical
 Pareto analysis identified as the cost-efficient knee.
 The full occupancy fits, cost scenarios, accumulation curves, and Pareto
-analysis that produced these inputs live in `data-raw/analysis/marine/` and are
+analysis that produced these inputs live in `data-raw/analysis/marine_pareto/` and are
 reported in the accompanying manuscript.

@@ -7,7 +7,7 @@ fit_richness_powerlaw <- function(richness_file, cost_grid, seed = 20260101) {
   )
   data_dir_out <- file.path(release_dir, "output", "marine")
   dir.create(data_dir_out, recursive = TRUE, showWarnings = FALSE)
-  txt_dir <- here::here("data-raw", "analysis", "marine", "outputs")
+  txt_dir <- here::here("data-raw", "analysis", "marine_pareto", "outputs")
 
   X_sites <- N_samples <- K_subsamples <- richness <- #nolint
     total_cost <- effort <- NULL #nolint

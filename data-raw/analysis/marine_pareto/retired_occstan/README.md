@@ -8,7 +8,7 @@ curves, and the Dryad reader that fed them.
 They were retired from the marine workflow on 2026-10-27 under decision 1 in
 `notes/scoping-marine-example-r12c.md`: occStan handles at most three levels, but the marine
 survey design is deeper, so the marine optimization example was moved to Kevin Lafferty's NPMLE
-rule-v2 method, ported in `../../marine_r12c/`.
+rule-v2 method, ported in `../../marine_optimization/`.
 The occupancy material and its figures were also removed from the manuscript.
 
 They are kept here (not deleted) for history and in case any detail needs to be consulted.

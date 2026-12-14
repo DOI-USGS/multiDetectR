@@ -29,8 +29,8 @@ Thumbs.db
 # everything under the analysis data/ dirs except the README pointers.
 data-raw/analysis/carp/data/*
 !data-raw/analysis/carp/data/README.md
-data-raw/analysis/marine/data/*
-!data-raw/analysis/marine/data/README.md
+data-raw/analysis/marine_pareto/data/*
+!data-raw/analysis/marine_pareto/data/README.md
 
 # Scratch/debug working files.
 data-raw/analysis/scratch/

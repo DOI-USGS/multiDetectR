@@ -1,6 +1,6 @@
 pareto_front <- function(richness_file, cost_grid) {
-  fig_dir <- here::here("data-raw", "analysis", "marine", "figures")
-  txt_dir <- here::here("data-raw", "analysis", "marine", "outputs")
+  fig_dir <- here::here("data-raw", "analysis", "marine_pareto", "figures")
+  txt_dir <- here::here("data-raw", "analysis", "marine_pareto", "outputs")
 
   X_sites <- N_samples <- K_subsamples <- richness <- #nolint
     total_cost <- lbl <- NULL #nolint

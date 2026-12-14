@@ -6,7 +6,7 @@ make_cost_grid <- function(x_sites_vec = 1:10,
                             event_intercept = 500,
                             subsample_rate = 5,
                             n_events = 1) {
-  txt_dir <- here::here("data-raw", "analysis", "marine", "outputs")
+  txt_dir <- here::here("data-raw", "analysis", "marine_pareto", "outputs")
 
   X_sites <- N_samples <- K_subsamples <- NULL #nolint
 
