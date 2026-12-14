@@ -1,6 +1,5 @@
 #!/usr/bin/env Rscript
-## Prepare the multiDetectR Shiny app for deployment to Posit Connect
-## (CONNECT_SERVER).
+## Prepare the multiDetectR Shiny app for deployment to Posit Connect.
 ##
 ## WHAT THIS DOES
 ##   1. Installs multiDetectR from GitHub (DOI-USGS/multiDetectR) so the
@@ -19,7 +18,8 @@
 ##   Rscript deploy.R <sha|ref>  # pin to a specific commit/tag/branch
 ##
 ## After this writes the manifest, deploy manually (see notes/deploy-connect.md):
-##   rsconnect::deployApp("inst/shiny", server = "CONNECT_SERVER")
+##   rsconnect::deployApp("inst/shiny", server = Sys.getenv("CONNECT_SERVER"))
+## where CONNECT_SERVER is the name of your Posit Connect server.
 ## or publish via Connect's Git-backed deployment pointing at inst/shiny.
 
 `%||%` <- function(a, b) if (is.null(a)) b else a

@@ -10,7 +10,7 @@ marine OPTIMIZATION example for the manuscript, replacing the dropped occStan ma
 Port is mostly built; awaiting the full run + acceptance diff. Completed:
 - `R/` holds Kevin's 32 numbered scripts + `model.R` + `common.R` + `hop_wrapper_r12c.R`,
   copied verbatim EXCEPT for de-hardcoded paths (below). `costs.csv` at the dir root.
-- Paths de-hardcoded (no `/path/to/...` remains); all 34 scripts parse.
+- Paths de-hardcoded (no machine-specific absolute paths remain); all 34 scripts parse.
 - **Verified:** ported `01_build.R` runs on the real r12c deposit and reproduces the brief's
   frame exactly -- 12S intertidal species = 61, COI = 265 -- matching Kevin's
   `community_summary.csv` (`species_observed`). Outputs land in `out_r12c/`.

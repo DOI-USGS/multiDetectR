@@ -39,7 +39,7 @@ GC <- geosphere::distm(cbind(LOC$longitude, LOC$latitude), fun = geosphere::dist
 CD <- GC; for (i in seq_len(nrow(LOC))) for (j in seq_len(nrow(LOC))) if (!LOC$island[i] && !LOC$island[j]) CD[i, j] <- abs(LOC$coast_pos_km[i] - LOC$coast_pos_km[j])
 LOC$coast_pos_km[LOC$island] <- NA
 DEFS_ONLY <- nzchar(Sys.getenv("TURNOVER_DEFS_ONLY"))                                   # 21 sources this file for its definitions only
-if (!DEFS_ONLY) wcsv(LOC %>% mutate(across(c(latitude, longitude), ~ round(.x, 5)), across(c(coast_pos_km, off_coast_km), ~ round(.x, 1))), "t_turnover_locations")
+if (!DEFS_ONLY) wcsv(LOC %>% mutate(across(c(latitude, longitude), ~ round(.x, 2)), across(c(coast_pos_km, off_coast_km), ~ round(.x, 1))), "t_turnover_locations")
 # ---------- detection per unit ----------
 unit_det <- function(f, Lu) { ce <- f$cells; lm <- 0
   for (bg in unique(Lu$bagkey)) { lf <- 0

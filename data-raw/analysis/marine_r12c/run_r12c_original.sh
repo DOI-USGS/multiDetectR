@@ -5,11 +5,12 @@
 # MEMORY GATE (coordinator 2026-10-25): every job reserves its expected peak (r2 peak x 1.35, for the larger COI set). A job starts
 # only when (a) my reservations + it <= CAP_GB (3), (b) all R on the machine (others' live RSS + my reservations + it) <= ALLR_GB (6),
 # (c) available memory >= AVAIL_GB (4). Otherwise it waits, and logs "WAIT <reason>" once per wait. Two lanes share the gate.
-cd "${FRAME2_DIR}" || exit 1
+# Machine-specific paths were replaced by environment variables for the public release.
+cd "${FRAME2_DIR:?set FRAME2_DIR to the frame2 analysis folder}" || exit 1
 unset COSTS COSTTAG FITS GRIDTAG RULEVER A FTYPE VG BUDGET_AWARE TRIGGER GRID LEFTOVER MARKER NCORE TEST_B SCREEN CI_DEPOSIT CI_LABEL
 O=out_r12c; D=$O/costs_hours_2026-10-11; T=$O/costs_hours_2026-10-11_template; mkdir -p $D $T
-HOPDIR=${TMPDIR}/hop_out_r12c/
-RES=${TMPDIR}/r12c_res; mkdir -p $RES
+HOPDIR="${HOPDIR:?set HOPDIR to the folder of hop-flagged reads}"
+RES="${RES:-${TMPDIR:-/tmp}/r12c_res}"; mkdir -p "$RES"
 CAP_GB=3; ALLR_GB=6; AVAIL_GB=4
 st() { echo "$(date +%H:%M:%S) $*" >> $O/run_r12c_stages.log; }
 avail_gb() { vm_stat | awk '/Pages free/ {f=$3} /Pages inactive/ {i=$3} /Pages speculative/ {s=$3} END {printf "%.2f", (f+i+s)*16384/1073741824}'; }
