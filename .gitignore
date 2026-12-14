@@ -42,3 +42,6 @@ data-raw/analysis/scratch/
 data-raw/analysis/**/*.log
 /doc/
 /Meta/
+
+# temp csv files
+**/t_*.*csv
