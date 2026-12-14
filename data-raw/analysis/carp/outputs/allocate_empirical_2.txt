@@ -1,5 +1,5 @@
 <multidetect_assemblage> 93 targets, depth 2, integer counts
-  shared per-level n:  9, 17
-  weighted detection D: 0.9611
-  total cost C:         4860
+  shared per-level n:  8, 18
+  weighted detection D: 0.9558
+  total cost C:         4480
   binding target:       Prosopium cylindraceum (largest miss-weight)

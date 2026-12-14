@@ -45,8 +45,8 @@ interest, taken from the pipeline output `data/all_summary.csv`.
 fresh_theta <- data.frame(
   species = c("Cyprinus carpio", "Dorosoma cepedianum",
               "Neogobius melanostomus"),
-  psi     = c(0.743, 0.744, 0.749),
-  p       = c(0.710, 0.714, 0.809)
+  psi     = c(0.773, 0.771, 0.770),
+  p       = c(0.694, 0.709, 0.827)
 )
 fresh_theta
 ```

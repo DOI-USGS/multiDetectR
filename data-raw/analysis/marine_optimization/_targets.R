@@ -335,20 +335,33 @@ list(
   # 11_enumerate_small_levels: the wide-grid trigger sweep + the base variants
   tar_target(enum_wide, {
       needs <- d_designs
+      # `produces` mirrors the file name 11_enumerate_small_levels.R builds
+      # (budget_aware, trigger<T> unless T = 3, unspent, widegrid), so run_step()
+      # skips a variant whose CSV already exists instead of hitting wcsv()'s
+      # no-overwrite guard.
       for (t in c("3", "6", "10")) {
+        tg <- if (t == "3") "" else paste0("_trigger", t)
         run_step("11_enumerate_small_levels.R",
-                 env = c(BUDGET_AWARE = "1", GRID = "wide", TRIGGER = t))
+                 env = c(BUDGET_AWARE = "1", GRID = "wide", TRIGGER = t),
+                 produces = oh(paste0("t_enumerate_small_levels_budget_aware",
+                                      tg, "_widegrid.csv")))
         run_step("11_enumerate_small_levels.R",
-                 env = c(BUDGET_AWARE = "1", GRID = "wide", LEFTOVER = "unspent", TRIGGER = t))
+                 env = c(BUDGET_AWARE = "1", GRID = "wide", LEFTOVER = "unspent", TRIGGER = t),
+                 produces = oh(paste0("t_enumerate_small_levels_budget_aware",
+                                      tg, "_unspent_widegrid.csv")))
       }
       data.frame(script = "11 wide sweep", finished = format(Sys.time()), stringsAsFactors = FALSE)
   }),
   tar_target(enum_base, {
       needs <- d_designs
-      run_step("11_enumerate_small_levels.R")
-      run_step("11_enumerate_small_levels.R", env = c(BUDGET_AWARE = "1"))
-      run_step("11_enumerate_small_levels.R", env = c(BUDGET_AWARE = "1", TRIGGER = "6"))
-      run_step("11_enumerate_small_levels.R", env = c(BUDGET_AWARE = "1", TRIGGER = "10"))
+      run_step("11_enumerate_small_levels.R",
+               produces = oh("t_enumerate_small_levels.csv"))
+      run_step("11_enumerate_small_levels.R", env = c(BUDGET_AWARE = "1"),
+               produces = oh("t_enumerate_small_levels_budget_aware.csv"))
+      run_step("11_enumerate_small_levels.R", env = c(BUDGET_AWARE = "1", TRIGGER = "6"),
+               produces = oh("t_enumerate_small_levels_budget_aware_trigger6.csv"))
+      run_step("11_enumerate_small_levels.R", env = c(BUDGET_AWARE = "1", TRIGGER = "10"),
+               produces = oh("t_enumerate_small_levels_budget_aware_trigger10.csv"))
       data.frame(script = "11 base variants", finished = format(Sys.time()), stringsAsFactors = FALSE)
   }),
   # 05 writes three files to the cost subdir (not a single t_export_* table):
@@ -412,8 +425,14 @@ list(
   # the verify: the regenerated rule_visits_fixed_* / rule_visit_bands_* carry
   # TODAY's date, so they will NOT name-match Kevin's 2026-10-25 files -- compare
   # them by content, or pass the date, rather than expecting a name match.
+  # 2026-12-14: always running wrote byte-identical copies under each new run
+  # date. `produces` now names the tracked 2026-11-25 v8 files (cited in the
+  # manuscript), so the step is skipped while they exist. To regenerate, delete
+  # them or set R12C_FORCE=1; the new files will carry that day's date.
   tar_target(handoff_visits, run_step("32_rule_visits_handoff.R",
-                              produces = character(0),
+                              produces = o("costs_hours_2026-10-11_template",
+                                c("rule_visit_bands_12S_COI_template_2026-11-25_v8.csv",
+                                  "rule_visits_fixed_12S_COI_template_2026-11-25_v8_V6low.csv")),
                               needs = t_bands)),
 
   # ===== Extract-fraction sensitivity (2026-12-02, Kevin's answer 3) =====

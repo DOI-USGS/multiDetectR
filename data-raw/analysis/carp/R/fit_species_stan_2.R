@@ -17,13 +17,14 @@ fit_species_stan_2 <- function(all_species_data) {
   dir.create(data_dir_out, recursive = TRUE, showWarnings = FALSE)
 
   # Format data for occStan
-  ## take product to keep everything between 0 and 1
+  ## Collapse a location's replicates to one 0/1 record: detected if any
+  ## replicate detected the species (max), not only if all did (prod).
   sample_data <-
     all_species_data |>
     dplyr::group_by(revisit, year, month,
                     SiteID, Scientific_Name, Common_Name) |>
     dplyr::summarize(k_size = 1,
-                     y = prod(sample_detection), .groups = "drop") |>
+                     y = max(sample_detection), .groups = "drop") |>
     dplyr::mutate(unit = as.integer(factor(revisit)))
 
   sample_group_index <-
