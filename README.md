@@ -95,6 +95,14 @@ choose among methods or places.
 
 See `vignette("multiDetectR")` for a walkthrough.
 
+## Designing a survey with an AI assistant
+
+`START_HERE.md` is written for a large language model (LLM), such as Claude, ChatGPT, or Copilot, that is helping you design a survey with this package.
+Give the file to the assistant at the start of a conversation, either by pasting it into a chat window or by pointing a coding agent to it.
+It tells the assistant what to ask you about your survey's levels, costs, and detectabilities, which function fits your question, and which assumptions to check.
+It also lists the package's function signatures, so the assistant does not rely on what it remembers about the package.
+Check any design an assistant produces against the package's help pages before you use it.
+
 ## What the functions compute
 
 | Function | What it does | Manuscript |
@@ -122,6 +130,7 @@ This repository contains the code for an R package and the standard R repository
 In addition to the R package source files, the main level of the repository contains:
 
 - `README.md`, which is this file.
+- `START_HERE.md`, a guide for an AI assistant (LLM) helping a user design a survey with the package.
 - `.gitignore`, a Git ignore file for the repository.
 - `.Rbuildignore`, the list of files ignored when building the R package.
 - `LICENSE`, the license for the software (CC0 1.0 Universal, public domain dedication).

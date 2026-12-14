@@ -10,6 +10,7 @@
 ^Dockerfile$
 ^code\.json$
 ^CONTRIBUTING\.md$
+^START_HERE\.md$
 ^doc$
 ^Meta$
 ^\.github$
